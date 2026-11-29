@@ -1,9 +1,9 @@
 import 'package:hidroly/core/data/repositories/day_repository_impl.dart';
-import 'package:hidroly/core/data/repositories/settings_repository_impl.dart';
 import 'package:hidroly/core/domain/enums/unit_systems.dart';
 import 'package:hidroly/core/domain/hydration_constraints.dart';
 import 'package:hidroly/core/domain/value_objects/goal.dart';
 import 'package:hidroly/core/domain/value_objects/water.dart';
+import 'package:hidroly/core/providers/unit_system_provider.dart';
 import 'package:hidroly/core/ui/enums/input_status.dart';
 import 'package:hidroly/features/hydration/ui/view_model/hydration_view_model.dart';
 import 'package:hidroly/features/settings/ui/state/personal_goal_sheet_state.dart';
@@ -15,11 +15,13 @@ part 'personal_goal_sheet_view_model.g.dart';
 class PersonalGoalSheetViewModel extends _$PersonalGoalSheetViewModel {
   @override
   Future<PersonalGoalSheetState> build() async {
-    final unitSystem =
-      await ref.read(settingsRepositoryProvider).readUnitSystem();
+    final unitSystem = await ref.watch(unitSystemProviderProvider.future);
+    final currentDay = await ref.read(dayRepositoryProvider).readLatest();
+    final currentGoal = Goal.ml(currentDay.dailyGoal.ml).valueIn(unitSystem);
 
     return PersonalGoalSheetState(
       unitSystem: unitSystem,
+      currentGoal: currentGoal,
     );
   }
 
@@ -28,21 +30,22 @@ class PersonalGoalSheetViewModel extends _$PersonalGoalSheetViewModel {
 
     final currentDay = await dayRepository.readLatest();
     final goal = _getGoalValue(value);
-    
-    if(goal.ml > HydrationConstraints.maxWaterSuggestionMl) {
-      state = AsyncValue.data(state.requireValue.copyWith(goalOutsideBoundaries: true));
+
+    if (goal.ml > HydrationConstraints.maxWaterSuggestionMl) {
+      state = AsyncValue.data(
+        state.requireValue.copyWith(goalOutsideBoundaries: true),
+      );
     }
 
-    final updatedDay = currentDay.copyWith(
-      dailyGoal: Water.ml(goal.ml)
-    );
+    final updatedDay = currentDay.copyWith(dailyGoal: Water.ml(goal.ml));
 
     ref.invalidate(hydrationViewModelProvider);
     await dayRepository.update(updatedDay);
+    state = AsyncValue.data(state.requireValue.copyWith(currentGoal: value));
   }
 
   InputStatus validateGoal(String? content) {
-    if(content == null || content.isEmpty) {
+    if (content == null || content.isEmpty) {
       return .noInput;
     }
 
@@ -58,7 +61,7 @@ class PersonalGoalSheetViewModel extends _$PersonalGoalSheetViewModel {
 
   Goal _getGoalValue(int value) {
     return state.requireValue.unitSystem == UnitSystem.metric
-      ? Goal.ml(value)
-      : Goal.fromOz(value);
+        ? Goal.ml(value)
+        : Goal.fromOz(value);
   }
 }
