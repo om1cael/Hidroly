@@ -4,6 +4,7 @@
 <div align="center">
   <a href="https://f-droid.org/packages/com.om1cael.hidroly/"><img alt="Get it on F-Droid" src="https://img.shields.io/f-droid/v/com.om1cael.hidroly?label=F-Droid"></a>
   <a href="https://apt.izzysoft.de/fdroid/index/apk/com.om1cael.hidroly"><img alt="Get it on IzzyOnDroid" src="https://img.shields.io/endpoint?url=https://apt.izzysoft.de/fdroid/api/v1/shield/com.om1cael.hidroly&label=IzzyOnDroid"></a>
+  <a href="https://hosted.weblate.org/engage/hidroly/"><img src="https://hosted.weblate.org/widget/hidroly/svg-badge.svg" alt="Translation status"></a>
   
   <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/om1cael/Hidroly/merge_sentinel.yaml?label=Merge%20Sentinel">
   <img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/om1cael">
@@ -46,6 +47,11 @@ flutter pub run build_runner build --delete-conflicting-outputs
 # Run the app
 flutter run
 ```
+
+## Contributions
+Code, translations, bug reports, or feedback are very welcome! See [CONTRIBUTING.md]() for details.
+
+We currently use [Weblate](https://hosted.weblate.org/projects/hidroly/) for translations.
 
 ## License
 This project is licensed under [GPL-3.0](LICENSE).
