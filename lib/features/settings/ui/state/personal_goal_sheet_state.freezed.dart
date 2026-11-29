@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PersonalGoalSheetState {
 
- UnitSystem get unitSystem; bool get goalOutsideBoundaries;
+ UnitSystem get unitSystem; int get currentGoal; bool get goalOutsideBoundaries;
 /// Create a copy of PersonalGoalSheetState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $PersonalGoalSheetStateCopyWith<PersonalGoalSheetState> get copyWith => _$Person
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PersonalGoalSheetState&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem)&&(identical(other.goalOutsideBoundaries, goalOutsideBoundaries) || other.goalOutsideBoundaries == goalOutsideBoundaries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PersonalGoalSheetState&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem)&&(identical(other.currentGoal, currentGoal) || other.currentGoal == currentGoal)&&(identical(other.goalOutsideBoundaries, goalOutsideBoundaries) || other.goalOutsideBoundaries == goalOutsideBoundaries));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,unitSystem,goalOutsideBoundaries);
+int get hashCode => Object.hash(runtimeType,unitSystem,currentGoal,goalOutsideBoundaries);
 
 @override
 String toString() {
-  return 'PersonalGoalSheetState(unitSystem: $unitSystem, goalOutsideBoundaries: $goalOutsideBoundaries)';
+  return 'PersonalGoalSheetState(unitSystem: $unitSystem, currentGoal: $currentGoal, goalOutsideBoundaries: $goalOutsideBoundaries)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $PersonalGoalSheetStateCopyWith<$Res>  {
   factory $PersonalGoalSheetStateCopyWith(PersonalGoalSheetState value, $Res Function(PersonalGoalSheetState) _then) = _$PersonalGoalSheetStateCopyWithImpl;
 @useResult
 $Res call({
- UnitSystem unitSystem, bool goalOutsideBoundaries
+ UnitSystem unitSystem, int currentGoal, bool goalOutsideBoundaries
 });
 
 
@@ -62,10 +62,11 @@ class _$PersonalGoalSheetStateCopyWithImpl<$Res>
 
 /// Create a copy of PersonalGoalSheetState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? unitSystem = null,Object? goalOutsideBoundaries = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? unitSystem = null,Object? currentGoal = null,Object? goalOutsideBoundaries = null,}) {
   return _then(_self.copyWith(
 unitSystem: null == unitSystem ? _self.unitSystem : unitSystem // ignore: cast_nullable_to_non_nullable
-as UnitSystem,goalOutsideBoundaries: null == goalOutsideBoundaries ? _self.goalOutsideBoundaries : goalOutsideBoundaries // ignore: cast_nullable_to_non_nullable
+as UnitSystem,currentGoal: null == currentGoal ? _self.currentGoal : currentGoal // ignore: cast_nullable_to_non_nullable
+as int,goalOutsideBoundaries: null == goalOutsideBoundaries ? _self.goalOutsideBoundaries : goalOutsideBoundaries // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -151,10 +152,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UnitSystem unitSystem,  bool goalOutsideBoundaries)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( UnitSystem unitSystem,  int currentGoal,  bool goalOutsideBoundaries)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PersonalGoalSheetState() when $default != null:
-return $default(_that.unitSystem,_that.goalOutsideBoundaries);case _:
+return $default(_that.unitSystem,_that.currentGoal,_that.goalOutsideBoundaries);case _:
   return orElse();
 
 }
@@ -172,10 +173,10 @@ return $default(_that.unitSystem,_that.goalOutsideBoundaries);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UnitSystem unitSystem,  bool goalOutsideBoundaries)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( UnitSystem unitSystem,  int currentGoal,  bool goalOutsideBoundaries)  $default,) {final _that = this;
 switch (_that) {
 case _PersonalGoalSheetState():
-return $default(_that.unitSystem,_that.goalOutsideBoundaries);case _:
+return $default(_that.unitSystem,_that.currentGoal,_that.goalOutsideBoundaries);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -192,10 +193,10 @@ return $default(_that.unitSystem,_that.goalOutsideBoundaries);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UnitSystem unitSystem,  bool goalOutsideBoundaries)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( UnitSystem unitSystem,  int currentGoal,  bool goalOutsideBoundaries)?  $default,) {final _that = this;
 switch (_that) {
 case _PersonalGoalSheetState() when $default != null:
-return $default(_that.unitSystem,_that.goalOutsideBoundaries);case _:
+return $default(_that.unitSystem,_that.currentGoal,_that.goalOutsideBoundaries);case _:
   return null;
 
 }
@@ -207,10 +208,11 @@ return $default(_that.unitSystem,_that.goalOutsideBoundaries);case _:
 
 
 class _PersonalGoalSheetState implements PersonalGoalSheetState {
-  const _PersonalGoalSheetState({this.unitSystem = UnitSystem.metric, this.goalOutsideBoundaries = false});
+  const _PersonalGoalSheetState({this.unitSystem = UnitSystem.metric, required this.currentGoal, this.goalOutsideBoundaries = false});
   
 
 @override@JsonKey() final  UnitSystem unitSystem;
+@override final  int currentGoal;
 @override@JsonKey() final  bool goalOutsideBoundaries;
 
 /// Create a copy of PersonalGoalSheetState
@@ -223,16 +225,16 @@ _$PersonalGoalSheetStateCopyWith<_PersonalGoalSheetState> get copyWith => __$Per
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PersonalGoalSheetState&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem)&&(identical(other.goalOutsideBoundaries, goalOutsideBoundaries) || other.goalOutsideBoundaries == goalOutsideBoundaries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PersonalGoalSheetState&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem)&&(identical(other.currentGoal, currentGoal) || other.currentGoal == currentGoal)&&(identical(other.goalOutsideBoundaries, goalOutsideBoundaries) || other.goalOutsideBoundaries == goalOutsideBoundaries));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,unitSystem,goalOutsideBoundaries);
+int get hashCode => Object.hash(runtimeType,unitSystem,currentGoal,goalOutsideBoundaries);
 
 @override
 String toString() {
-  return 'PersonalGoalSheetState(unitSystem: $unitSystem, goalOutsideBoundaries: $goalOutsideBoundaries)';
+  return 'PersonalGoalSheetState(unitSystem: $unitSystem, currentGoal: $currentGoal, goalOutsideBoundaries: $goalOutsideBoundaries)';
 }
 
 
@@ -243,7 +245,7 @@ abstract mixin class _$PersonalGoalSheetStateCopyWith<$Res> implements $Personal
   factory _$PersonalGoalSheetStateCopyWith(_PersonalGoalSheetState value, $Res Function(_PersonalGoalSheetState) _then) = __$PersonalGoalSheetStateCopyWithImpl;
 @override @useResult
 $Res call({
- UnitSystem unitSystem, bool goalOutsideBoundaries
+ UnitSystem unitSystem, int currentGoal, bool goalOutsideBoundaries
 });
 
 
@@ -260,10 +262,11 @@ class __$PersonalGoalSheetStateCopyWithImpl<$Res>
 
 /// Create a copy of PersonalGoalSheetState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? unitSystem = null,Object? goalOutsideBoundaries = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? unitSystem = null,Object? currentGoal = null,Object? goalOutsideBoundaries = null,}) {
   return _then(_PersonalGoalSheetState(
 unitSystem: null == unitSystem ? _self.unitSystem : unitSystem // ignore: cast_nullable_to_non_nullable
-as UnitSystem,goalOutsideBoundaries: null == goalOutsideBoundaries ? _self.goalOutsideBoundaries : goalOutsideBoundaries // ignore: cast_nullable_to_non_nullable
+as UnitSystem,currentGoal: null == currentGoal ? _self.currentGoal : currentGoal // ignore: cast_nullable_to_non_nullable
+as int,goalOutsideBoundaries: null == goalOutsideBoundaries ? _self.goalOutsideBoundaries : goalOutsideBoundaries // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
