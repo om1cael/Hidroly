@@ -50,7 +50,7 @@ flutter run
 ```
 
 ## Contributions
-Code, translations, bug reports, or feedback are very welcome! See [CONTRIBUTING.md]() for details.
+Code, translations, bug reports, or feedback are very welcome! See [CONTRIBUTING.md](https://github.com/om1cael/Hidroly/blob/main/CONTRIBUTING.md) for details.
 
 We currently use [Weblate](https://hosted.weblate.org/projects/hidroly/) for translations.
 
