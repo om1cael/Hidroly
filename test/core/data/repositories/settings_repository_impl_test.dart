@@ -8,9 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   late ProviderContainer provider;
-  
+
   setUp(() {
-    SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
     provider = ProviderContainer.test();
   });
 
@@ -19,10 +20,24 @@ void main() {
   });
 
   group('Settings Repository tests', () {
+    test(
+      'Battery settings prompt is not shown by default and persists state',
+      () async {
+        final repository = provider.read(settingsRepositoryProvider);
+
+        expect(await repository.readBatterySettingsPromptShown(), isFalse);
+
+        await repository.saveBatterySettingsPromptShown(true);
+
+        expect(await repository.readBatterySettingsPromptShown(), isTrue);
+      },
+    );
+
     test('Returns metric if unit system was not defined', () async {
-      final unitSystem =
-        await provider.read(settingsRepositoryProvider).readUnitSystem();
-      
+      final unitSystem = await provider
+          .read(settingsRepositoryProvider)
+          .readUnitSystem();
+
       expect(unitSystem, UnitSystem.metric);
     });
 
@@ -30,17 +45,19 @@ void main() {
       final sharedPreferences = SharedPreferencesAsync();
       await sharedPreferences.setInt('unitSystem', 0);
 
-      final unitSystem = 
-        await provider.read(settingsRepositoryProvider).readUnitSystem();
+      final unitSystem = await provider
+          .read(settingsRepositoryProvider)
+          .readUnitSystem();
 
       expect(unitSystem, UnitSystem.metric);
 
       await sharedPreferences.setInt('unitSystem', 1);
 
-      final newUnitSystem = 
-        await provider.read(settingsRepositoryProvider).readUnitSystem();
-      
-      expect(newUnitSystem, UnitSystem.imperial );
+      final newUnitSystem = await provider
+          .read(settingsRepositoryProvider)
+          .readUnitSystem();
+
+      expect(newUnitSystem, UnitSystem.imperial);
     });
   });
 }

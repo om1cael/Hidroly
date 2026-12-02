@@ -95,6 +95,8 @@
         "other": "{} hours"
     },
     "notifications": "Notifications",
+    "batterySettingsTitle": "Want to keep your reminders on time?",
+    "batterySettingsMessage": "Android may pause Hidroly to save battery. Setting battery usage to Unrestricted can help your hydration reminders arrive on time. You can change this anytime in Settings.",
     "notificationsAdjust": "Adjust it to your routine",
     "notificationPermissionRequest": "To help you stay hydrated, we need your permission to send notifications. We'll only notify you at the times you've chosen.",
     "hydrationHint": "Staying hydrated during your active hours improves focus and energy levels.",

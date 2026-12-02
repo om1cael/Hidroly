@@ -5,6 +5,6 @@ abstract class NotificationService {
   Future<void> initialize();
   Future<void> showNotification(String title, String body, UnitSystem unitSystem);
   void setUpScheduler(String title, String body, int frequency);
-  void askForPermission();
+  Future<void> askForPermission();
   bool isNotificationAllowed(TimeOfDay now, TimeOfDay wakeUpTime, TimeOfDay sleepTime);
 }
