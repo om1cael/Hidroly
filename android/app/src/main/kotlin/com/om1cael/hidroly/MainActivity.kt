@@ -1,7 +1,10 @@
 package com.om1cael.hidroly
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
 import androidx.annotation.NonNull
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -9,6 +12,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterFragmentActivity() {
     private val PRIVACY_POLICY_CHANNEL = "com.om1cael.hidroly/privacy-policy"
+    private val BATTERY_SETTINGS_CHANNEL = "com.om1cael.hidroly/battery-settings"
     private var privacyPolicyRequested = false
 
     private val ACTION_SHOW_RATIONALE = "androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"
@@ -40,6 +44,24 @@ class MainActivity : FlutterFragmentActivity() {
                 privacyPolicyRequested = false
             } else {
                 result.notImplemented()
+            }
+        }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, BATTERY_SETTINGS_CHANNEL).setMethodCallHandler {
+            call, result ->
+            when (call.method) {
+                "isUnrestricted" -> {
+                    val powerManager = getSystemService(POWER_SERVICE) as PowerManager
+                    result.success(powerManager.isIgnoringBatteryOptimizations(packageName))
+                }
+                "openBatterySettings" -> {
+                    val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                        data = Uri.parse("package:$packageName")
+                    }
+                    startActivity(intent)
+                    result.success(null)
+                }
+                else -> result.notImplemented()
             }
         }
   }

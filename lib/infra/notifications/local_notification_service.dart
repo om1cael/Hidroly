@@ -12,7 +12,7 @@ import 'package:workmanager/workmanager.dart';
 @pragma('vm:entry-point')
 void callbackDispatcher() {
   Workmanager().executeTask((task, inputData) async {
-    if(task != 'send_notification') return Future.value(true);
+    if (task != 'send_notification') return Future.value(true);
     final providerContainer = ProviderContainer();
 
     final title = inputData!['title'];
@@ -21,26 +21,26 @@ void callbackDispatcher() {
     final dayRepository = providerContainer.read(dayRepositoryProvider);
     final notificationService = providerContainer.read(localNotificationServiceProvider);
     final settingsRepository = providerContainer.read(settingsRepositoryProvider);
-    
+
     final now = TimeOfDay.now();
     final wakeUpTime = await settingsRepository.readWakeUpTime();
     final sleepTime = await settingsRepository.readSleepTime();
     final unitSystem = await settingsRepository.readUnitSystem();
 
     final latestDay = await dayRepository.readOrCreateByDate(DateTime.now());
-    if(latestDay.currentAmount.ml >= latestDay.dailyGoal.ml) {
+    if (latestDay.currentAmount.ml >= latestDay.dailyGoal.ml) {
       return Future.value(true);
     }
 
     await notificationService.initialize();
-    
+
     bool isNotificationAllowed = notificationService.isNotificationAllowed(
-      now, 
-      wakeUpTime, 
+      now,
+      wakeUpTime,
       sleepTime,
     );
 
-    if(isNotificationAllowed) {
+    if (isNotificationAllowed) {
       notificationService.showNotification(title, body, unitSystem);
     }
 
@@ -60,13 +60,13 @@ Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
   };
   final cup = cupMap[receivedAction.buttonKeyPressed];
 
-  if(cup != null) {
+  if (cup != null) {
     final latestDay = await providerContainer
-      .read(dayRepositoryProvider)
-      .readOrCreateByDate(DateTime.now());
+        .read(dayRepositoryProvider)
+        .readOrCreateByDate(DateTime.now());
 
     await providerContainer.read(hydrationRepositoryProvider)
-      .addWater(latestDay.id, cup);
+        .addWater(latestDay.id, cup);
   }
 
   providerContainer.dispose();
@@ -78,11 +78,11 @@ class LocalNotificationService implements NotificationService {
     await AwesomeNotifications().initialize(
       'resource://drawable/ic_notification',
       [
-        NotificationChannel(
-          channelKey: 'reminders',
-          channelName: 'Reminders',
-          channelDescription: 'Receive reminders to drink water',
-          importance: NotificationImportance.High,
+          NotificationChannel(
+            channelKey: 'reminders',
+            channelName: 'Reminders',
+            channelDescription: 'Receive reminders to drink water',
+            importance: NotificationImportance.High,
         )
       ],
     );
@@ -100,35 +100,35 @@ class LocalNotificationService implements NotificationService {
   ) async {
     await AwesomeNotifications().createNotification(
       content: NotificationContent(
-        id: 0, 
+        id: 0,
         channelKey: 'reminders',
         title: title,
         body: body,
       ),
       actionButtons: <NotificationActionButton>[
         NotificationActionButton(
-          key: 'water_standard', 
+          key: 'water_standard',
           label: unitSystem == .metric ? '200 ml' : '7 oz',
           actionType: .SilentBackgroundAction,
         ),
         NotificationActionButton(
-          key: 'water_medium', 
+          key: 'water_medium',
           label: unitSystem == .metric ? '300 ml' : '10 oz',
           actionType: .SilentBackgroundAction,
         ),
         NotificationActionButton(
-          key: 'water_bottle', 
+          key: 'water_bottle',
           label: unitSystem == .metric ? '500 ml' : '17 oz',
           actionType: .SilentBackgroundAction,
         ),
       ],
     );
   }
-  
+
   @override
   void setUpScheduler(String title, String body, int frequency) {
     Workmanager().registerPeriodicTask(
-      'notification', 
+      'notification',
       'send_notification',
       existingWorkPolicy: .replace,
       frequency: Duration(hours: frequency),
@@ -140,13 +140,13 @@ class LocalNotificationService implements NotificationService {
   }
 
   @override
-  void askForPermission() {
-    AwesomeNotifications().requestPermissionToSendNotifications();
+  Future<void> askForPermission() async {
+    await AwesomeNotifications().requestPermissionToSendNotifications();
   }
 
   @override
   bool isNotificationAllowed(TimeOfDay now, TimeOfDay wakeUpTime, TimeOfDay sleepTime) {
-    bool isNotificationAllowed = 
+    bool isNotificationAllowed =
       (now.isAtSameTimeAs(wakeUpTime) || now.isAfter(wakeUpTime)) && now.isBefore(sleepTime);
 
     if(sleepTime.hour < wakeUpTime.hour || (sleepTime.hour == wakeUpTime.hour) && (sleepTime.minute < wakeUpTime.minute)) {

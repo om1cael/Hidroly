@@ -8,7 +8,7 @@ part 'setup_view_model.g.dart';
 
 @riverpod
 class SetupViewModel extends _$SetupViewModel {
-  @override 
+  @override
   SetupState build() => SetupState.profile();
 
   void goToNotificationsStage() {
@@ -20,11 +20,11 @@ class SetupViewModel extends _$SetupViewModel {
   }
 
   Future<void> completeSetup(String ageText, String weightText) async {
-    try {      
+    try {
       final person = ref
-        .read(hydrationFormViewModelProvider.notifier)
-        .mapToPerson(ageText, weightText);
-      
+          .read(hydrationFormViewModelProvider.notifier)
+          .mapToPerson(ageText, weightText);
+
       final unitSystem = ref
         .read(hydrationFormViewModelProvider)
         .unit.first;
@@ -32,7 +32,7 @@ class SetupViewModel extends _$SetupViewModel {
       state = SetupState.processing();
 
       final setupResult = await ref.read(completeSetupUseCaseProvider)
-        .execute(person, unitSystem);
+          .execute(person, unitSystem);
 
       state = SetupState.done(dailyGoalClamped: setupResult.isClamped);
     } on Exception catch (e) {
@@ -40,7 +40,7 @@ class SetupViewModel extends _$SetupViewModel {
     }
   }
 
-  void requestNotificationPermission() {
-    ref.read(localNotificationServiceProvider).askForPermission();
+  Future<void> requestNotificationPermission() async {
+    await ref.read(localNotificationServiceProvider).askForPermission();
   }
 }
