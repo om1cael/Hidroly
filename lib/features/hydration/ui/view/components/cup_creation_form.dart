@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hidroly/core/domain/enums/unit_systems.dart';
 import 'package:hidroly/core/ui/components/number_input_form_field.dart';
-import 'package:hidroly/features/hydration/domain/value_objects/cup_value.dart';
+import 'package:hidroly/core/domain/value_objects/cup_value.dart';
 import 'package:hidroly/core/ui/extensions/unit_system_ui_extension.dart';
 
 class CupCreationForm extends StatelessWidget {

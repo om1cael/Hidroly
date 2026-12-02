@@ -4,10 +4,27 @@ import 'package:hidroly/core/data/repositories/day_repository_impl.dart';
 import 'package:hidroly/core/data/repositories/settings_repository_impl.dart';
 import 'package:hidroly/core/domain/enums/unit_systems.dart';
 import 'package:hidroly/core/domain/interfaces/notification_service.dart';
+import 'package:hidroly/core/domain/value_objects/cup_value.dart';
+import 'package:hidroly/core/domain/value_objects/water.dart';
 import 'package:hidroly/core/providers/local_notification_service_provider.dart';
 import 'package:hidroly/features/hydration/data/repositories/hydration_repository_impl.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:workmanager/workmanager.dart';
+
+/// Parses the amount entered in a notification and converts it to milliliters.
+/// Imperial input is interpreted as fluid ounces; metric input as milliliters.
+int? waterAmountFromNotificationInput(String input, UnitSystem unitSystem) {
+  final amount = double.tryParse(input.trim().replaceAll(',', '.'));
+  
+  final minAmount = CupValue.minValueFor(unitSystem);
+  final maxAmount = CupValue.maxValueFor(unitSystem);
+
+  if (amount == null || !amount.isFinite || amount < minAmount || amount > maxAmount) return null;
+
+  return unitSystem == UnitSystem.metric
+      ? Water.ml(amount.round()).ml
+      : Water.fromOz(amount.round()).ml;
+}
 
 @pragma('vm:entry-point')
 void callbackDispatcher() {
@@ -53,23 +70,36 @@ void callbackDispatcher() {
 Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
   final providerContainer = ProviderContainer();
 
-  final cupMap = {
-    'water_standard': 200,
-    'water_medium': 300,
-    'water_bottle': 500,
-  };
-  final cup = cupMap[receivedAction.buttonKeyPressed];
+  try {
+    final cupMap = {
+      'water_standard': 200,
+      'water_medium': 300,
+      'water_bottle': 500,
+    };
+    int? waterAmount = cupMap[receivedAction.buttonKeyPressed];
 
-  if (cup != null) {
-    final latestDay = await providerContainer
-        .read(dayRepositoryProvider)
-        .readOrCreateByDate(DateTime.now());
+    if (receivedAction.buttonKeyPressed == 'water_custom') {
+      final unitSystem = await providerContainer
+          .read(settingsRepositoryProvider)
+          .readUnitSystem();
+      waterAmount = waterAmountFromNotificationInput(
+        receivedAction.buttonKeyInput,
+        unitSystem,
+      );
+    }
 
-    await providerContainer.read(hydrationRepositoryProvider)
-        .addWater(latestDay.id, cup);
+    if (waterAmount != null) {
+      final latestDay = await providerContainer
+          .read(dayRepositoryProvider)
+          .readOrCreateByDate(DateTime.now());
+
+      await providerContainer
+          .read(hydrationRepositoryProvider)
+          .addWater(latestDay.id, waterAmount);
+    }
+  } finally {
+    providerContainer.dispose();
   }
-
-  providerContainer.dispose();
 }
 
 class LocalNotificationService implements NotificationService {
@@ -120,6 +150,12 @@ class LocalNotificationService implements NotificationService {
           key: 'water_bottle',
           label: unitSystem == .metric ? '500 ml' : '17 oz',
           actionType: .SilentBackgroundAction,
+        ),
+        NotificationActionButton(
+          key: 'water_custom',
+          label: 'Custom',
+          requireInputText: true,
+          actionType: .SilentAction,
         ),
       ],
     );

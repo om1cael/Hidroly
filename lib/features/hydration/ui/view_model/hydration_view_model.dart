@@ -10,7 +10,7 @@ import 'package:hidroly/features/hydration/data/repositories/history_item_reposi
 import 'package:hidroly/features/hydration/domain/usecases/add_water_usecase.dart';
 import 'package:hidroly/features/hydration/domain/usecases/remove_water_usecase.dart';
 import 'package:hidroly/features/hydration/domain/usecases/update_history_item_usecase.dart';
-import 'package:hidroly/features/hydration/domain/value_objects/cup_value.dart';
+import 'package:hidroly/core/domain/value_objects/cup_value.dart';
 import 'package:hidroly/features/hydration/ui/state/hydration_state.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
