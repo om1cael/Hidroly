@@ -95,6 +95,8 @@
         "other": "{} hours"
     },
     "notifications": "Notifications",
+    "batterySettingsTitle": "Want to keep your reminders on time?",
+    "batterySettingsMessage": "Android may pause Hidroly to save battery. Setting battery usage to Unrestricted can help your hydration reminders arrive on time. You can change this anytime in Settings.",
     "notificationsAdjust": "Adjust it to your routine",
     "notificationPermissionRequest": "To help you stay hydrated, we need your permission to send notifications. We'll only notify you at the times you've chosen.",
     "hydrationHint": "Staying hydrated during your active hours improves focus and energy levels.",
@@ -115,10 +117,10 @@
     "healthConnectExportSuccessful": "Your history has been exported to Health Connect",
     "privacyPolicy": "Privacy Policy",
     "personalGoal": "Personal Goal",
-    "personalGoalSettingsExplain": "Set your preferred daily goal",
     "personalGoalExplain": "This goal will be used for every day from now on.",
     "goal": "Goal",
     "goalTargetAboveLimit": "This target is above our recommended limit. Make sure to check with a doctor to find what works best for you.",
     "goalSaved": "The goal has been saved",
-    "save": "Save"
+    "save": "Save",
+    "history": "History"
 }

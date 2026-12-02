@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hidroly/core/ui/view/health_connect_settings_view.dart';
 import 'package:hidroly/core/ui/view/hydration_form_view.dart';
 import 'package:hidroly/core/ui/view/notification_settings_view.dart';
+import 'package:hidroly/core/ui/helpers/battery_settings_prompt.dart';
 import 'package:hidroly/core/ui/view_model/hydration_form_view_model.dart';
 import 'package:hidroly/core/domain/hydration_constraints.dart';
 import 'package:hidroly/core/domain/enums/unit_systems.dart';
@@ -40,15 +41,19 @@ class _SetupViewState extends ConsumerState<SetupView> {
     ref.listen(setupViewModelProvider, (previous, newState) async {
       newState.maybeWhen(
         done: (dailyGoalClamped) async {
-          if(dailyGoalClamped) {
+          if (dailyGoalClamped) {
             await showDialog(
-              context: context, 
+              context: context,
               builder: (context) {
                 return AlertDialog(
                   title: Text('dailyGoalDisclaimerTitle'.tr()),
                   content: Text(
                     'dailyGoalDisclaimerContent'.tr(
-                      namedArgs: {'suggestedAmount': _getWaterSuggestionUnitText(unitSystem.first)}
+                      namedArgs: {
+                        'suggestedAmount': _getWaterSuggestionUnitText(
+                          unitSystem.first,
+                        ),
+                      },
                     ),
                   ),
                   actions: [
@@ -56,54 +61,64 @@ class _SetupViewState extends ConsumerState<SetupView> {
                       onPressed: () {
                         Navigator.of(context).pop();
                       },
-                      child: Text('understand'.tr())
+                      child: Text('understand'.tr()),
                     ),
                   ],
                 );
-              }
+              },
             );
           }
 
-          if(context.mounted) {
+          if (context.mounted) {
             context.go('/');
           }
         },
-        notifications: () {
-          showDialog(
-            context: context, 
-            builder: (_) {
+        notifications: () async {
+          await showDialog<void>(
+            context: context,
+            builder: (dialogContext) {
               return AlertDialog(
                 title: Text('notifications'.tr()),
                 content: Text('notificationPermissionRequest'.tr()),
                 actions: [
-                  TextButton(onPressed: () => Navigator.of(context).pop(), child: Text('no'.tr())),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text('no'.tr()),
+                  ),
                   FilledButton(
-                    onPressed: () {
-                      ref.read(setupViewModelProvider.notifier).requestNotificationPermission();
-                      Navigator.of(context).pop();
-                    }, 
+                    onPressed: () async {
+                      await ref
+                          .read(setupViewModelProvider.notifier)
+                          .requestNotificationPermission();
+                      if (dialogContext.mounted) {
+                        Navigator.of(dialogContext).pop();
+                      }
+                    },
                     child: Text('ok'.tr()),
                   ),
                 ],
               );
-            }
+            },
           );
+          if (!context.mounted) return;
+
+          await maybeShowBatterySettingsPrompt(context, ref);
         },
         error: (_) => {
           showDialog(
-            context: context, 
+            context: context,
             builder: (context) {
               return AlertDialog(
                 title: Text('errorOccurred'.tr()),
                 content: Text('setupError'.tr()),
                 actions: [
                   TextButton(
-                    onPressed: Navigator.of(context).pop, 
+                    onPressed: Navigator.of(context).pop,
                     child: Text('ok'.tr()),
                   ),
                 ],
               );
-            }
+            },
           ),
         },
         orElse: () {},
@@ -115,20 +130,20 @@ class _SetupViewState extends ConsumerState<SetupView> {
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 500),
           transitionBuilder: (Widget child, Animation<double> animation) {
-            final offsetAnimation = Tween<Offset>(
-              begin: const Offset(1.0, 0.0),
-              end: Offset.zero,
-            ).animate(CurvedAnimation(
-              parent: animation,
-              curve: Curves.easeInOutCubic,
-            ));
+            final offsetAnimation =
+                Tween<Offset>(
+                  begin: const Offset(1.0, 0.0),
+                  end: Offset.zero,
+                ).animate(
+                  CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeInOutCubic,
+                  ),
+                );
 
             return FadeTransition(
               opacity: animation,
-              child: SlideTransition(
-                position: offsetAnimation,
-                child: child,
-              ),
+              child: SlideTransition(position: offsetAnimation, child: child),
             );
           },
           child: state.when(
@@ -144,66 +159,67 @@ class _SetupViewState extends ConsumerState<SetupView> {
                       spacing: 64,
                       crossAxisAlignment: .center,
                       children: [
-                        const Spacer(flex: 2,),
-              
+                        const Spacer(flex: 2),
+
                         HeaderText(
                           title: 'welcome'.tr(),
                           subtitle: 'setupSubtitle'.tr(),
                         ),
-              
+
                         HydrationFormView(
-                          formKey: formKey, 
-                          ageTextController: ageTextController, 
-                          weightTextController: weightTextController
+                          formKey: formKey,
+                          ageTextController: ageTextController,
+                          weightTextController: weightTextController,
                         ),
-              
+
                         Text('dataPrivacy'.tr()),
-              
+
                         const Spacer(),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
-            ), 
+            ),
             notifications: () => Padding(
               key: ValueKey(2),
               padding: const EdgeInsets.all(24.0),
               child: NotificationSettingsView(),
             ),
-            healthConnect: () => HealthConnectSettingsView(showExportButton: false,),
-            processing: () => Center(child: CircularProgressIndicator(),), 
-            done: (_) => Center(child: CircularProgressIndicator(),),
-            error: (_) => Center(child: Text('errorOccurred'.tr()),),
+            healthConnect: () =>
+                HealthConnectSettingsView(showExportButton: false),
+            processing: () => Center(child: CircularProgressIndicator()),
+            done: (_) => Center(child: CircularProgressIndicator()),
+            error: (_) => Center(child: Text('errorOccurred'.tr())),
           ),
         ),
       ),
       floatingActionButton: state.maybeWhen(
         profile: () => FloatingActionButton(
           onPressed: () {
-            if(formKey.currentState == null || !formKey.currentState!.validate()) {
+            if (formKey.currentState == null ||
+                !formKey.currentState!.validate()) {
               return;
             }
 
-            ref
-              .read(setupViewModelProvider.notifier)
-              .goToNotificationsStage();
+            ref.read(setupViewModelProvider.notifier).goToNotificationsStage();
           },
           child: Icon(Icons.navigate_next),
         ),
         notifications: () => FloatingActionButton(
           onPressed: () {
-            ref
-              .read(setupViewModelProvider.notifier)
-              .goToHealthConnectStage();
+            ref.read(setupViewModelProvider.notifier).goToHealthConnectStage();
           },
           child: Icon(Icons.navigate_next),
         ),
         healthConnect: () => FloatingActionButton(
           onPressed: () {
-              ref
+            ref
                 .read(setupViewModelProvider.notifier)
-                .completeSetup(ageTextController.text, weightTextController.text);
+                .completeSetup(
+                  ageTextController.text,
+                  weightTextController.text,
+                );
           },
           child: Icon(Icons.done),
         ),
@@ -214,7 +230,7 @@ class _SetupViewState extends ConsumerState<SetupView> {
 
   String _getWaterSuggestionUnitText(UnitSystem unit) {
     return unit == UnitSystem.metric
-      ? '${HydrationConstraints.maxWaterSuggestionMl} ${'ml'.tr()}'
-      : '${HydrationConstraints.maxWaterSuggestionOz} ${'oz'.tr()}';
+        ? '${HydrationConstraints.maxWaterSuggestionMl} ${'ml'.tr()}'
+        : '${HydrationConstraints.maxWaterSuggestionOz} ${'oz'.tr()}';
   }
 }

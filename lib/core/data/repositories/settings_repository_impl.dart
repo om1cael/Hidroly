@@ -19,6 +19,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
   final wakeUpTimeKey = 'wakeUpTime';
   final sleepTimeKey = 'sleepTime';
   final notificationFrequencyKey = 'frequency';
+  final batterySettingsPromptShownKey = 'batterySettingsPromptShown';
 
   @override
   Future<void> saveUnitSystem(UnitSystem unitSystem) async {
@@ -35,16 +36,21 @@ class SettingsRepositoryImpl implements SettingsRepository {
     final dateString = DateTime(2026, 1, 1, wakeUpTime.hour, wakeUpTime.minute).toIso8601String();
     await sharedPreferences.setString(wakeUpTimeKey, dateString);
   }
-  
+
   @override
   Future<void> saveSleepTime(TimeOfDay sleepTime) async {
     final dateString = DateTime(2026, 1, 1, sleepTime.hour, sleepTime.minute).toIso8601String();
     await sharedPreferences.setString(sleepTimeKey, dateString);
   }
-  
+
   @override
   Future<void> saveNotificationFrequency(int frequency) async {
     await sharedPreferences.setInt(notificationFrequencyKey, frequency);
+  }
+
+  @override
+  Future<void> saveBatterySettingsPromptShown(bool shown) async {
+    await sharedPreferences.setBool(batterySettingsPromptShownKey, shown);
   }
 
   @override
@@ -58,7 +64,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
     final index = await sharedPreferences.getInt(themeKey) ?? 0;
     return ThemeMode.values[index];
   }
-  
+
   @override
   Future<TimeOfDay> readWakeUpTime() async {
     try {
@@ -71,7 +77,6 @@ class SettingsRepositoryImpl implements SettingsRepository {
     }
   }
 
-  
   @override
   Future<TimeOfDay> readSleepTime() async {
     try {
@@ -83,9 +88,15 @@ class SettingsRepositoryImpl implements SettingsRepository {
       return TimeOfDay(hour: 21, minute: 0);
     }
   }
-  
+
   @override
   Future<int> readNotificationFrequency() async {
     return await sharedPreferences.getInt(notificationFrequencyKey) ?? 2;
+  }
+
+  @override
+  Future<bool> readBatterySettingsPromptShown() async {
+    return await sharedPreferences.getBool(batterySettingsPromptShownKey) ??
+        false;
   }
 }

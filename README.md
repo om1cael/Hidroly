@@ -4,6 +4,7 @@
 <div align="center">
   <a href="https://f-droid.org/packages/com.om1cael.hidroly/"><img alt="Get it on F-Droid" src="https://img.shields.io/f-droid/v/com.om1cael.hidroly?label=F-Droid"></a>
   <a href="https://apt.izzysoft.de/fdroid/index/apk/com.om1cael.hidroly"><img alt="Get it on IzzyOnDroid" src="https://img.shields.io/endpoint?url=https://apt.izzysoft.de/fdroid/api/v1/shield/com.om1cael.hidroly&label=IzzyOnDroid"></a>
+  <a href="https://hosted.weblate.org/engage/hidroly/"><img src="https://hosted.weblate.org/widget/hidroly/svg-badge.svg" alt="Translation status"></a>
   
   <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/om1cael/Hidroly/merge_sentinel.yaml?label=Merge%20Sentinel">
   <img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/om1cael">
@@ -11,15 +12,11 @@
 </div>
 
 ## Table of Contents
-> [!NOTE]
-> This app is currently in maintenance mode. Critical bugs will still be fixed, but new features are not planned.
->
-> A lot of open-source, privacy-oriented hydration apps have been created in recent times. You may want to take a look at [HydroTracker](https://github.com/Econ01/HydroTracker) or [Neer](https://github.com/criticalAY/Neer).
-
 <ul>
   <li><a href="#screenshots">Screenshots</a></li>
   <li><a href="#features">Features</a></li>
   <li><a href="#getting-started">Getting Started</a></li>
+  <li><a href="#contributions">Contributions</a></li>
   <li><a href="#license">License</a></li>
 </ul>
 
@@ -51,6 +48,11 @@ flutter pub run build_runner build --delete-conflicting-outputs
 # Run the app
 flutter run
 ```
+
+## Contributions
+Code, translations, bug reports, or feedback are very welcome! See [CONTRIBUTING.md](https://github.com/om1cael/Hidroly/blob/main/CONTRIBUTING.md) for details.
+
+We currently use [Weblate](https://hosted.weblate.org/projects/hidroly/) for translations.
 
 ## License
 This project is licensed under [GPL-3.0](LICENSE).
