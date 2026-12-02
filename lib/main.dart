@@ -22,6 +22,7 @@ Future<void> main() async {
       supportedLocales: [Locale('en', 'US'), Locale('de'), Locale('ru', 'RU'), Locale('uk', 'UA')],
       path: 'assets/translations',
       fallbackLocale: Locale('en', 'US'),
+      useFallbackTranslations: true,
       child: ProviderScope(
         child: const MainApp()
       ),
