@@ -15,7 +15,11 @@ import 'package:workmanager/workmanager.dart';
 /// Imperial input is interpreted as fluid ounces; metric input as milliliters.
 int? waterAmountFromNotificationInput(String input, UnitSystem unitSystem) {
   final amount = double.tryParse(input.trim().replaceAll(',', '.'));
-  if (amount == null || !amount.isFinite || amount < CupValue.minValue || amount > CupValue.maxValue) return null;
+  
+  final minAmount = CupValue.minValueFor(unitSystem);
+  final maxAmount = CupValue.maxValueFor(unitSystem);
+
+  if (amount == null || !amount.isFinite || amount < minAmount || amount > maxAmount) return null;
 
   return unitSystem == UnitSystem.metric
       ? Water.ml(amount.round()).ml
