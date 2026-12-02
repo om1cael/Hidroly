@@ -4,6 +4,8 @@ import 'package:hidroly/core/data/repositories/day_repository_impl.dart';
 import 'package:hidroly/core/data/repositories/settings_repository_impl.dart';
 import 'package:hidroly/core/domain/enums/unit_systems.dart';
 import 'package:hidroly/core/domain/interfaces/notification_service.dart';
+import 'package:hidroly/core/domain/value_objects/cup_value.dart';
+import 'package:hidroly/core/domain/value_objects/water.dart';
 import 'package:hidroly/core/providers/local_notification_service_provider.dart';
 import 'package:hidroly/features/hydration/data/repositories/hydration_repository_impl.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -13,11 +15,11 @@ import 'package:workmanager/workmanager.dart';
 /// Imperial input is interpreted as fluid ounces; metric input as milliliters.
 int? waterAmountFromNotificationInput(String input, UnitSystem unitSystem) {
   final amount = double.tryParse(input.trim().replaceAll(',', '.'));
-  if (amount == null || !amount.isFinite || amount <= 0) return null;
+  if (amount == null || !amount.isFinite || amount < CupValue.minValue || amount > CupValue.maxValue) return null;
 
   return unitSystem == UnitSystem.metric
-      ? amount.round()
-      : (amount * 29.574).round();
+      ? Water.ml(amount.round()).ml
+      : Water.fromOz(amount.round()).ml;
 }
 
 @pragma('vm:entry-point')
