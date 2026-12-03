@@ -60,6 +60,14 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      
+      - name: Build AAB
+        run: flutter build aab --flavor default --release
+        env:
+          KEYSTORE_PATH: "upload-keystore.jks"
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
       - name: Create Release
         uses: softprops/action-gh-release@v3
@@ -70,3 +78,4 @@ jobs:
             build/app/outputs/flutter-apk/app-armeabi-v7a-default-release.apk
             build/app/outputs/flutter-apk/app-arm64-v8a-fdroid-release.apk
             build/app/outputs/flutter-apk/app-armeabi-v7a-fdroid-release.apk
+            build/app/outputs/bundle/defaultRelease/app-default-release.aab
