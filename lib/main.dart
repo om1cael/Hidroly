@@ -10,6 +10,15 @@ import 'package:hidroly/infra/notifications/local_notification_service.dart';
 
 import 'package:workmanager/workmanager.dart';
 
+final supportedLocales = <Locale>[
+  Locale('en', 'US'),
+  Locale('ru', 'RU'),
+  Locale('uk', 'UA'),
+  Locale('pt', 'BR'),
+  Locale('de'),
+  Locale('fr'),
+];
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Workmanager().initialize(callbackDispatcher);
@@ -19,7 +28,7 @@ Future<void> main() async {
 
   runApp(
     EasyLocalization(
-      supportedLocales: [Locale('en', 'US'), Locale('de'), Locale('ru', 'RU'), Locale('uk', 'UA')],
+      supportedLocales: supportedLocales,
       path: 'assets/translations',
       fallbackLocale: Locale('en', 'US'),
       useFallbackTranslations: true,
