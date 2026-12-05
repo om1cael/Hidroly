@@ -107,5 +107,20 @@
     "healthConnect": "Health Connect",
     "healthConnectShortDescription": "Sincronize seus dados",
     "healthConnectDescription": "Centralize seus dados no Health Connect para que você consiga vê-los em outros aplicativos de saúde. O Hidroly envia os dados completamente offline, sem nunca ler seus outros registros.",
-    "healthConnectDisable": "Reinicie o aplicativo para aplicar as mudanças e parar de sincronizar com o Health Connect. Você também pode remover o acesso nas configurações do Health Connect."
+    "healthConnectDisable": "Reinicie o aplicativo para aplicar as mudanças e parar de sincronizar com o Health Connect. Você também pode remover o acesso nas configurações do Health Connect.",
+    "healthConnectEnableFailTitle": "Acesso ao Health Connect",
+    "healthConnectEnableFail": "Você pode dar acesso ao Hidroly acessando Apps Conectados nas configurações do Health Connect.",
+    "healthConnectSyncOn": "Dados sincronizados",
+    "healthConnectSyncOff": "Dados não sincronizados",
+    "healthConnectSendHistory": "Enviar histórico",
+    "healthConnectSendHistoryDescription": "Exportar registros anteriores para o Health Connect",
+    "healthConnectExportSuccessful": "Seu histórico foi exportado para o Health Connect",
+    "privacyPolicy": "Política de Privacidade",
+    "personalGoal": "Meta Pessoal",
+    "personalGoalExplain": "Esta meta será usada para todos os dias a partir de agora.",
+    "goal": "Meta",
+    "goalTargetAboveLimit": "O valor definido está acima dos limites recomendados. Consulte um profissional de saúde para saber o que é necessário pra você.",
+    "goalSaved": "A meta foi salva",
+    "save": "Salvar",
+    "history": "Histórico"
 }
