@@ -74,7 +74,6 @@ Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
     final cupMap = {
       'water_standard': 200,
       'water_medium': 300,
-      'water_bottle': 500,
     };
     int? waterAmount = cupMap[receivedAction.buttonKeyPressed];
 
