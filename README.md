@@ -33,24 +33,34 @@
 * 🔗 **Health Connect Integration**: Seamlessly sync water intake data to Android's Health Connect, sharing records securely and offline with other health apps.
 
 ## Getting Started
-You'll need at least 8GB (16 recommended) of RAM to build and run this project.
+The project pins its Flutter SDK in [.fvmrc](.fvmrc). Install [FVM](https://fvm.app/) and the Android SDK, then check out the repository:
 
 ```
 # Clone the repository
 git clone https://github.com/om1cael/hidroly.git
+cd hidroly
 
-# Install dependencies
-flutter pub get
+# Install and use the Flutter SDK configured in .fvmrc
+fvm install
+fvm flutter --version
+fvm flutter doctor
+fvm flutter pub get
 
-# Generate code (Drift/Riverpod)
-flutter pub run build_runner build --delete-conflicting-outputs
+# Generate code (Drift, Freezed, and Riverpod)
+fvm dart run build_runner build --delete-conflicting-outputs
+
+# Check the project and run its tests
+fvm flutter analyze
+fvm flutter test
 
 # Run the app
-flutter run
+fvm flutter run
 ```
 
+For the codebase overview and contribution workflow, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Contributions
-Code, translations, bug reports, or feedback are very welcome! See [CONTRIBUTING.md](https://github.com/om1cael/Hidroly/blob/main/CONTRIBUTING.md) for details.
+Code, translations, bug reports, or feedback are very welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 We currently use [Weblate](https://hosted.weblate.org/projects/hidroly/) for translations.
 
