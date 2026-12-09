@@ -6,6 +6,7 @@ import 'package:hidroly/infra/health_connect/health_connect_service.dart';
 class FakeHealth extends Fake implements Health {
   HealthConnectSdkStatus? status = HealthConnectSdkStatus.sdkAvailable;
   bool? permissionsGranted = true;
+  Object? revokeError;
   int configureCalls = 0;
   int installCalls = 0;
   int requestAuthorizationCalls = 0;
@@ -73,6 +74,7 @@ class FakeHealth extends Fake implements Health {
   @override
   Future<void> revokePermissions() async {
     revokeCalls++;
+    if (revokeError != null) throw revokeError!;
   }
 }
 
@@ -209,6 +211,33 @@ void main() {
     expect(health.writeCalls, 0);
     expect(health.deleteCalls, 0);
   });
+
+  test('does not disable syncing if permission revocation fails', () async {
+    health.revokeError = StateError('revoke failed');
+
+    await expectLater(service.revokePermissions(), throwsStateError);
+
+    expect(await service.hasPermissions(), isTrue);
+    expect(
+      await service.writeHydrationData(250, DateTime(2026), 'record'),
+      isTrue,
+    );
+    expect(health.writeCalls, 1);
+  });
+
+  test(
+    'clears the session disable flag when revocation is unavailable',
+    () async {
+      await service.revokePermissions();
+      expect(await service.hasPermissions(), isFalse);
+
+      health.status = HealthConnectSdkStatus.sdkUnavailable;
+      await service.revokePermissions();
+      health.status = HealthConnectSdkStatus.sdkAvailable;
+
+      expect(await service.hasPermissions(), isTrue);
+    },
+  );
 
   test('configures the Health API before requesting permission', () async {
     expect(await service.askForReadWritePermission(), isTrue);

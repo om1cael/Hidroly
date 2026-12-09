@@ -90,10 +90,13 @@ class HealthConnectService implements AggregateHealthService {
 
   @override
   Future<void> revokePermissions() async {
-    if (await getAvailability() != HealthConnectAvailability.available) return;
+    if (await getAvailability() != HealthConnectAvailability.available) {
+      _syncDisabledForSession = false;
+      return;
+    }
 
-    _syncDisabledForSession = true;
     await healthInstance.revokePermissions();
+    _syncDisabledForSession = true;
   }
 
   @override
