@@ -10,7 +10,7 @@ abstract class AggregateHealthService {
     DateTime recordTime,
     String id,
   );
-  Future<void> deleteHydrationData(String clientRecordId);
+  Future<bool> deleteHydrationData(String clientRecordId);
   Future<bool> hasPermissions();
   Future<void> revokePermissions();
 }

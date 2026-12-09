@@ -190,7 +190,7 @@ void main() {
 
         var state = await container.read(hydrationViewModelProvider.future);
         final historyItem = state.history.single;
-        final healthDelete = Completer<void>();
+        final healthDelete = Completer<bool>();
         fakeHealthService.deleteHydrationDataOverride = healthDelete.future;
 
         await viewModel.removeWater(
@@ -203,7 +203,7 @@ void main() {
         expect(state.day.currentAmount.ml, 0);
         expect(state.history, isEmpty);
 
-        healthDelete.complete();
+        healthDelete.complete(true);
       },
     );
 
@@ -246,7 +246,7 @@ void main() {
         );
         final historyItem = stateBeforeRemoval.history.single;
         final failure = StateError('Health Connect unavailable');
-        final healthDelete = Completer<void>();
+        final healthDelete = Completer<bool>();
         final reportedFailure = Completer<Object>();
         fakeHealthService.deleteHydrationDataOverride = healthDelete.future;
 
@@ -263,6 +263,29 @@ void main() {
         expect(state.history, isEmpty);
       },
     );
+
+    test('removeWater reports unsuccessful Health Connect deletion', () async {
+      await container.read(hydrationViewModelProvider.future);
+      final viewModel = container.read(hydrationViewModelProvider.notifier);
+      await viewModel.addWater(500, onSyncError: (_, _) {});
+      final stateBeforeRemoval = await container.read(
+        hydrationViewModelProvider.future,
+      );
+      final historyItem = stateBeforeRemoval.history.single;
+      final reportedFailure = Completer<Object>();
+      fakeHealthService.deleteHydrationDataOverride = Future.value(false);
+
+      await viewModel.removeWater(
+        historyItem.id,
+        historyItem.amount.ml,
+        onSyncError: (error, _) => reportedFailure.complete(error),
+      );
+
+      expect(await reportedFailure.future, isA<StateError>());
+      final state = await container.read(hydrationViewModelProvider.future);
+      expect(state.day.currentAmount.ml, 0);
+      expect(state.history, isEmpty);
+    });
 
     test(
       'updateHistoryItem persists amount and time and reloads state',

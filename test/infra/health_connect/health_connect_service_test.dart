@@ -14,6 +14,7 @@ class FakeHealth extends Fake implements Health {
   int writeCalls = 0;
   int deleteCalls = 0;
   int revokeCalls = 0;
+  bool deleteResult = true;
 
   @override
   Future<HealthConnectSdkStatus?> getHealthConnectSdkStatus() async => status;
@@ -68,7 +69,7 @@ class FakeHealth extends Fake implements Health {
     String? recordId,
   }) async {
     deleteCalls++;
-    return true;
+    return deleteResult;
   }
 
   @override
@@ -151,7 +152,7 @@ void main() {
         await service.writeHydrationData(250, DateTime(2026), 'record'),
         isFalse,
       );
-      await service.deleteHydrationData('record');
+      expect(await service.deleteHydrationData('record'), isFalse);
       await service.installHealthConnect();
 
       expect(health.installCalls, 1);
@@ -170,7 +171,7 @@ void main() {
       await service.writeHydrationData(250, DateTime(2026), 'record'),
       isFalse,
     );
-    await service.deleteHydrationData('record');
+    expect(await service.deleteHydrationData('record'), isFalse);
     await service.revokePermissions();
 
     expect(health.requestAuthorizationCalls, 0);
@@ -187,7 +188,7 @@ void main() {
       await service.writeHydrationData(250, DateTime(2026), 'record'),
       isFalse,
     );
-    await service.deleteHydrationData('record');
+    expect(await service.deleteHydrationData('record'), isFalse);
 
     expect(health.hasPermissionsCalls, 2);
     expect(health.writeCalls, 0);
@@ -204,7 +205,7 @@ void main() {
       await service.writeHydrationData(250, DateTime(2026), 'record'),
       isFalse,
     );
-    await service.deleteHydrationData('record');
+    expect(await service.deleteHydrationData('record'), isFalse);
 
     expect(health.revokeCalls, 1);
     expect(health.hasPermissionsCalls, 1);
@@ -223,6 +224,13 @@ void main() {
       isTrue,
     );
     expect(health.writeCalls, 1);
+  });
+
+  test('reports failed Health Connect record deletion', () async {
+    health.deleteResult = false;
+
+    expect(await service.deleteHydrationData('record'), isFalse);
+    expect(health.deleteCalls, 1);
   });
 
   test(
