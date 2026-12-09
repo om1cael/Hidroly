@@ -118,6 +118,47 @@ void main() {
     );
 
     test(
+      'addWater refreshes local state while permission check is pending',
+      () async {
+        await container.read(hydrationViewModelProvider.future);
+        final viewModel = container.read(hydrationViewModelProvider.notifier);
+        final permissionCheck = Completer<bool>();
+        fakeHealthService.hasPermissionsOverride = permissionCheck.future;
+
+        await viewModel.addWater(500, onSyncError: (_, _) {});
+
+        final state = await container.read(hydrationViewModelProvider.future);
+        expect(state.day.currentAmount.ml, 500);
+        expect(state.history, hasLength(1));
+
+        permissionCheck.complete(false);
+      },
+    );
+
+    test(
+      'addWater reports permission check failures without failing local write',
+      () async {
+        await container.read(hydrationViewModelProvider.future);
+        final viewModel = container.read(hydrationViewModelProvider.notifier);
+        final failure = StateError('Health Connect unavailable');
+        final permissionCheck = Completer<bool>();
+        final reportedFailure = Completer<Object>();
+        fakeHealthService.hasPermissionsOverride = permissionCheck.future;
+
+        await viewModel.addWater(
+          500,
+          onSyncError: (error, _) => reportedFailure.complete(error),
+        );
+        permissionCheck.completeError(failure);
+
+        expect(await reportedFailure.future, same(failure));
+        final state = await container.read(hydrationViewModelProvider.future);
+        expect(state.day.currentAmount.ml, 500);
+        expect(state.history, hasLength(1));
+      },
+    );
+
+    test(
       'addWater reports sync failures without reverting local data',
       () async {
         await container.read(hydrationViewModelProvider.future);
@@ -163,6 +204,34 @@ void main() {
         expect(state.history, isEmpty);
 
         healthDelete.complete();
+      },
+    );
+
+    test(
+      'removeWater refreshes local state while permission check is pending',
+      () async {
+        await container.read(hydrationViewModelProvider.future);
+        final viewModel = container.read(hydrationViewModelProvider.notifier);
+        await viewModel.addWater(500, onSyncError: (_, _) {});
+
+        final stateBeforeRemoval = await container.read(
+          hydrationViewModelProvider.future,
+        );
+        final historyItem = stateBeforeRemoval.history.single;
+        final permissionCheck = Completer<bool>();
+        fakeHealthService.hasPermissionsOverride = permissionCheck.future;
+
+        await viewModel.removeWater(
+          historyItem.id,
+          historyItem.amount.ml,
+          onSyncError: (_, _) {},
+        );
+
+        final state = await container.read(hydrationViewModelProvider.future);
+        expect(state.day.currentAmount.ml, 0);
+        expect(state.history, isEmpty);
+
+        permissionCheck.complete(false);
       },
     );
 

@@ -29,12 +29,15 @@ class RemoveWaterUsecase {
   }) async {
     await _hydrationRepository.removeWater(dayId, historyItemId, amount);
 
-    if (!await _aggregateHealthService.hasPermissions()) return;
-
     runHealthConnectSync(
       operation: 'water deletion',
-      synchronize: () =>
-          _aggregateHealthService.deleteHydrationData(historyItemId.toString()),
+      synchronize: () async {
+        if (!await _aggregateHealthService.hasPermissions()) return;
+
+        await _aggregateHealthService.deleteHydrationData(
+          historyItemId.toString(),
+        );
+      },
       onError: onSyncError,
     );
   }

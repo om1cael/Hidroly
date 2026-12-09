@@ -8,6 +8,7 @@ class FakeHealthService implements AggregateHealthService {
   final deletedHydrationRecordIds = <String>[];
   final writtenHydrationRecords =
       <({double amount, DateTime recordTime, String id})>[];
+  Future<bool>? hasPermissionsOverride;
   Future<bool>? writeHydrationDataOverride;
   Future<void>? deleteHydrationDataOverride;
 
@@ -23,6 +24,8 @@ class FakeHealthService implements AggregateHealthService {
 
   @override
   Future<bool> hasPermissions() {
+    if (hasPermissionsOverride != null) return hasPermissionsOverride!;
+
     return Future.value(
       availability == HealthConnectAvailability.available && permissionsGranted,
     );

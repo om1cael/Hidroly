@@ -28,14 +28,13 @@ class AddWaterUsecase {
     required HealthConnectSyncErrorCallback onSyncError,
   }) async {
     final id = await _hydrationRepository.addWater(day.id, amount);
-
-    if (!await _aggregateHealthService.hasPermissions()) return;
-
     final now = DateTime.now();
 
     runHealthConnectSync(
       operation: 'water write',
       synchronize: () async {
+        if (!await _aggregateHealthService.hasPermissions()) return;
+
         final wasWritten = await _aggregateHealthService.writeHydrationData(
           amount.toDouble(),
           DateTime(
