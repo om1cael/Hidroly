@@ -79,13 +79,18 @@ class HealthConnectService implements AggregateHealthService {
   }
 
   @override
-  Future<void> deleteHydrationData(String clientRecordId) async {
-    if (!await hasPermissions()) return;
+  Future<HealthConnectDeleteResult> deleteHydrationData(
+    String clientRecordId,
+  ) async {
+    if (!await hasPermissions()) return HealthConnectDeleteResult.skipped;
 
-    await healthInstance.deleteByClientRecordId(
+    final wasDeleted = await healthInstance.deleteByClientRecordId(
       dataTypeKey: HealthDataType.WATER,
       clientRecordId: clientRecordId,
     );
+    return wasDeleted
+        ? HealthConnectDeleteResult.deleted
+        : HealthConnectDeleteResult.failed;
   }
 
   @override

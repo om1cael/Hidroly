@@ -1,10 +1,13 @@
 import 'package:drift/native.dart';
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidroly/core/data/db/app_database.dart';
 import 'package:hidroly/core/data/repositories/day_repository_impl.dart';
 import 'package:hidroly/core/domain/entities/day.dart';
 import 'package:hidroly/core/domain/enums/unit_systems.dart';
+import 'package:hidroly/core/domain/interfaces/aggregate_health_service.dart';
 import 'package:hidroly/core/ui/enums/input_status.dart';
 import 'package:hidroly/core/domain/value_objects/water.dart';
 import 'package:hidroly/features/hydration/ui/view_model/hydration_view_model.dart';
@@ -60,7 +63,7 @@ void main() {
 
       final viewModel = container.read(hydrationViewModelProvider.notifier);
 
-      await viewModel.addWater(500);
+      await viewModel.addWater(500, onSyncError: (_, _) {});
 
       final newState = await container.read(hydrationViewModelProvider.future);
 
@@ -73,7 +76,7 @@ void main() {
       fakeHealthService.permissionsGranted = false;
       final viewModel = container.read(hydrationViewModelProvider.notifier);
 
-      await viewModel.addWater(250);
+      await viewModel.addWater(250, onSyncError: (_, _) {});
       var state = await container.read(hydrationViewModelProvider.future);
       final historyItem = state.history.single;
       expect(state.day.currentAmount.ml, 250);
@@ -87,7 +90,7 @@ void main() {
       state = await container.read(hydrationViewModelProvider.future);
       expect(state.day.currentAmount.ml, 500);
 
-      await viewModel.removeWater(historyItem.id, 500);
+      await viewModel.removeWater(historyItem.id, 500, onSyncError: (_, _) {});
       state = await container.read(hydrationViewModelProvider.future);
       expect(state.day.currentAmount.ml, 0);
       expect(state.history, isEmpty);
@@ -96,11 +99,208 @@ void main() {
     });
 
     test(
+      'addWater refreshes local state while Health Connect write is pending',
+      () async {
+        await container.read(hydrationViewModelProvider.future);
+        final viewModel = container.read(hydrationViewModelProvider.notifier);
+        final healthWrite = Completer<bool>();
+        fakeHealthService.writeHydrationDataOverride = healthWrite.future;
+
+        await viewModel.addWater(500, onSyncError: (_, _) {});
+
+        final newState = await container.read(
+          hydrationViewModelProvider.future,
+        );
+        expect(newState.day.currentAmount.ml, 500);
+        expect(newState.history, hasLength(1));
+
+        healthWrite.complete(true);
+      },
+    );
+
+    test(
+      'addWater refreshes local state while permission check is pending',
+      () async {
+        await container.read(hydrationViewModelProvider.future);
+        final viewModel = container.read(hydrationViewModelProvider.notifier);
+        final permissionCheck = Completer<bool>();
+        fakeHealthService.hasPermissionsOverride = permissionCheck.future;
+
+        await viewModel.addWater(500, onSyncError: (_, _) {});
+
+        final state = await container.read(hydrationViewModelProvider.future);
+        expect(state.day.currentAmount.ml, 500);
+        expect(state.history, hasLength(1));
+
+        permissionCheck.complete(false);
+      },
+    );
+
+    test(
+      'addWater reports permission check failures without failing local write',
+      () async {
+        await container.read(hydrationViewModelProvider.future);
+        final viewModel = container.read(hydrationViewModelProvider.notifier);
+        final failure = StateError('Health Connect unavailable');
+        final permissionCheck = Completer<bool>();
+        final reportedFailure = Completer<Object>();
+        fakeHealthService.hasPermissionsOverride = permissionCheck.future;
+
+        await viewModel.addWater(
+          500,
+          onSyncError: (error, _) => reportedFailure.complete(error),
+        );
+        permissionCheck.completeError(failure);
+
+        expect(await reportedFailure.future, same(failure));
+        final state = await container.read(hydrationViewModelProvider.future);
+        expect(state.day.currentAmount.ml, 500);
+        expect(state.history, hasLength(1));
+      },
+    );
+
+    test(
+      'addWater reports sync failures without reverting local data',
+      () async {
+        await container.read(hydrationViewModelProvider.future);
+        final viewModel = container.read(hydrationViewModelProvider.notifier);
+        final failure = StateError('Health Connect unavailable');
+        final healthWrite = Completer<bool>();
+        final reportedFailure = Completer<Object>();
+        fakeHealthService.writeHydrationDataOverride = healthWrite.future;
+
+        await viewModel.addWater(
+          500,
+          onSyncError: (error, _) => reportedFailure.complete(error),
+        );
+        healthWrite.completeError(failure);
+
+        expect(await reportedFailure.future, same(failure));
+        final state = await container.read(hydrationViewModelProvider.future);
+        expect(state.day.currentAmount.ml, 500);
+        expect(state.history, hasLength(1));
+      },
+    );
+
+    test(
+      'removeWater refreshes local state while Health Connect delete is pending',
+      () async {
+        await container.read(hydrationViewModelProvider.future);
+        final viewModel = container.read(hydrationViewModelProvider.notifier);
+        await viewModel.addWater(500, onSyncError: (_, _) {});
+
+        var state = await container.read(hydrationViewModelProvider.future);
+        final historyItem = state.history.single;
+        final healthDelete = Completer<HealthConnectDeleteResult>();
+        fakeHealthService.deleteHydrationDataOverride = healthDelete.future;
+
+        await viewModel.removeWater(
+          historyItem.id,
+          historyItem.amount.ml,
+          onSyncError: (_, _) {},
+        );
+
+        state = await container.read(hydrationViewModelProvider.future);
+        expect(state.day.currentAmount.ml, 0);
+        expect(state.history, isEmpty);
+
+        healthDelete.complete(HealthConnectDeleteResult.deleted);
+      },
+    );
+
+    test(
+      'removeWater refreshes local state while permission check is pending',
+      () async {
+        await container.read(hydrationViewModelProvider.future);
+        final viewModel = container.read(hydrationViewModelProvider.notifier);
+        await viewModel.addWater(500, onSyncError: (_, _) {});
+
+        final stateBeforeRemoval = await container.read(
+          hydrationViewModelProvider.future,
+        );
+        final historyItem = stateBeforeRemoval.history.single;
+        final permissionCheck = Completer<bool>();
+        var syncErrorReported = false;
+        fakeHealthService.hasPermissionsOverride = permissionCheck.future;
+
+        await viewModel.removeWater(
+          historyItem.id,
+          historyItem.amount.ml,
+          onSyncError: (_, _) => syncErrorReported = true,
+        );
+
+        final state = await container.read(hydrationViewModelProvider.future);
+        expect(state.day.currentAmount.ml, 0);
+        expect(state.history, isEmpty);
+
+        permissionCheck.complete(false);
+        await Future<void>.delayed(Duration.zero);
+        expect(syncErrorReported, isFalse);
+        expect(fakeHealthService.deletedHydrationRecordIds, isEmpty);
+      },
+    );
+
+    test(
+      'removeWater reports sync failures without reverting local data',
+      () async {
+        await container.read(hydrationViewModelProvider.future);
+        final viewModel = container.read(hydrationViewModelProvider.notifier);
+        await viewModel.addWater(500, onSyncError: (_, _) {});
+        final stateBeforeRemoval = await container.read(
+          hydrationViewModelProvider.future,
+        );
+        final historyItem = stateBeforeRemoval.history.single;
+        final failure = StateError('Health Connect unavailable');
+        final healthDelete = Completer<HealthConnectDeleteResult>();
+        final reportedFailure = Completer<Object>();
+        fakeHealthService.deleteHydrationDataOverride = healthDelete.future;
+
+        await viewModel.removeWater(
+          historyItem.id,
+          historyItem.amount.ml,
+          onSyncError: (error, _) => reportedFailure.complete(error),
+        );
+        await Future<void>.delayed(Duration.zero);
+        healthDelete.completeError(failure);
+
+        expect(await reportedFailure.future, same(failure));
+        final state = await container.read(hydrationViewModelProvider.future);
+        expect(state.day.currentAmount.ml, 0);
+        expect(state.history, isEmpty);
+      },
+    );
+
+    test('removeWater reports unsuccessful Health Connect deletion', () async {
+      await container.read(hydrationViewModelProvider.future);
+      final viewModel = container.read(hydrationViewModelProvider.notifier);
+      await viewModel.addWater(500, onSyncError: (_, _) {});
+      final stateBeforeRemoval = await container.read(
+        hydrationViewModelProvider.future,
+      );
+      final historyItem = stateBeforeRemoval.history.single;
+      final reportedFailure = Completer<Object>();
+      fakeHealthService.deleteHydrationDataOverride = Future.value(
+        HealthConnectDeleteResult.failed,
+      );
+
+      await viewModel.removeWater(
+        historyItem.id,
+        historyItem.amount.ml,
+        onSyncError: (error, _) => reportedFailure.complete(error),
+      );
+
+      expect(await reportedFailure.future, isA<StateError>());
+      final state = await container.read(hydrationViewModelProvider.future);
+      expect(state.day.currentAmount.ml, 0);
+      expect(state.history, isEmpty);
+    });
+
+    test(
       'updateHistoryItem persists amount and time and reloads state',
       () async {
         await container.read(hydrationViewModelProvider.future);
         final viewModel = container.read(hydrationViewModelProvider.notifier);
-        await viewModel.addWater(500);
+        await viewModel.addWater(500, onSyncError: (_, _) {});
         final addedState = await container.read(
           hydrationViewModelProvider.future,
         );
@@ -132,7 +332,7 @@ void main() {
 
         await container.read(hydrationViewModelProvider.future);
         final viewModel = container.read(hydrationViewModelProvider.notifier);
-        await viewModel.addWater(300);
+        await viewModel.addWater(300, onSyncError: (_, _) {});
         var state = await container.read(hydrationViewModelProvider.future);
         final historyItem = state.history.single;
         final updatedAt = DateTime(2026, 1, 1, 8, 30);
