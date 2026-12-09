@@ -2,9 +2,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hidroly/core/logging/app_logger.dart';
 import 'package:hidroly/core/navigation/app_routes.dart';
+import 'package:hidroly/core/providers/translation_provider.dart';
 import 'package:hidroly/core/providers/theme_provider.dart';
 import 'package:hidroly/core/ui/themes/themes.dart';
+import 'package:hidroly/features/notifications/domain/usecases/recover_notification_scheduler_use_case.dart';
 import 'package:hidroly/infra/health_connect/health_connect_service.dart';
 import 'package:hidroly/infra/notifications/local_notification_service.dart';
 
@@ -21,7 +24,7 @@ final supportedLocales = <Locale>[
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  Workmanager().initialize(callbackDispatcher);
+  await Workmanager().initialize(callbackDispatcher);
 
   await EasyLocalization.ensureInitialized();
   await LocalNotificationService().initialize();
@@ -60,6 +63,22 @@ class _MainAppState extends ConsumerState<MainApp> {
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      try {
+        final translationProvider = ref.read(translationProviderProvider);
+        await ref
+            .read(recoverNotificationSchedulerUseCaseProvider)
+            .execute(
+              translationProvider.translate('notificationTitle'),
+              translationProvider.translate('notificationBody'),
+            );
+      } on Exception catch (error, stackTrace) {
+        appLogger.e(
+          'Failed to recover notification scheduler',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+
       final requested = await _channel.invokeMethod("handlePrivacyPolicyRequested") ?? false;
       if(requested && mounted) {
         ref.read(routerProvider).go('/privacy-policy');

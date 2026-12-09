@@ -156,6 +156,11 @@ class LocalNotificationService implements NotificationService {
   }
 
   @override
+  Future<bool> isSchedulerScheduled() {
+    return Workmanager().isScheduledByUniqueName('notification');
+  }
+
+  @override
   void setUpScheduler(String title, String body, int frequency) {
     Workmanager().registerPeriodicTask(
       'notification',
