@@ -40,13 +40,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('hides Health Connect settings when unavailable', (tester) async {
+  testWidgets('shows Health Connect settings when unavailable', (tester) async {
     final service = FakeHealthService()
       ..availability = HealthConnectAvailability.unavailable;
 
     await pumpSection(tester, service);
 
-    expect(find.text('healthConnect'), findsNothing);
+    expect(find.text('healthConnect'), findsOne);
   });
 
   testWidgets('shows Health Connect settings when an install is offered', (

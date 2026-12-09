@@ -40,9 +40,7 @@ class HealthConnectService implements AggregateHealthService {
 
   @override
   Future<void> installHealthConnect() async {
-    if (await getAvailability() != HealthConnectAvailability.updateRequired) {
-      return;
-    }
+    if (await getAvailability() == HealthConnectAvailability.available) return;
 
     await healthInstance.installHealthConnect();
   }

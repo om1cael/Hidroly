@@ -25,7 +25,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('hides the integration when Health Connect is unavailable', (
+  testWidgets('offers installation when Health Connect is unavailable', (
     tester,
   ) async {
     final service = FakeHealthService()
@@ -33,7 +33,12 @@ void main() {
 
     await pumpCard(tester, service);
 
-    expect(find.byType(Card), findsNothing);
+    expect(find.text('installHealthConnect'), findsOne);
+    expect(find.text('healthConnectInstallRequired'), findsOne);
+    await tester.tap(find.text('install'));
+    await tester.pumpAndSettle();
+
+    expect(service.installCalls, 1);
     expect(find.byType(Switch), findsNothing);
   });
 

@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hidroly/core/domain/enums/health_connect_availability.dart';
 import 'package:hidroly/core/ui/extensions/unit_system_ui_extension.dart';
 import 'package:hidroly/core/ui/view_model/health_connect_settings_card_view_model.dart';
 import 'package:hidroly/features/settings/ui/view/components/personal_goal_sheet.dart';
@@ -17,10 +16,7 @@ class SettingsYouSection extends ConsumerWidget {
     final healthConnectState = ref.watch(
       healthConnectSettingsCardViewModelProvider,
     );
-    final showHealthConnect =
-        healthConnectState.hasValue &&
-        healthConnectState.requireValue.availability !=
-            HealthConnectAvailability.unavailable;
+    final showHealthConnect = healthConnectState.hasValue;
 
     return Card(
       child: Column(

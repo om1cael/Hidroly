@@ -115,20 +115,26 @@ void main() {
   });
 
   test(
-    'only configures and offers installation for matching statuses',
+    'configures only when available and installs for either unavailable status',
     () async {
+      health.status = HealthConnectSdkStatus.sdkAvailable;
+      await service.initialize();
+      await service.installHealthConnect();
+      expect(health.configureCalls, 1);
+      expect(health.installCalls, 0);
+
       health.status = HealthConnectSdkStatus.sdkUnavailable;
       await service.initialize();
       await service.installHealthConnect();
-      expect(health.configureCalls, 0);
-      expect(health.installCalls, 0);
+      expect(health.configureCalls, 1);
+      expect(health.installCalls, 1);
 
       health.status =
           HealthConnectSdkStatus.sdkUnavailableProviderUpdateRequired;
       await service.initialize();
       await service.installHealthConnect();
-      expect(health.configureCalls, 0);
-      expect(health.installCalls, 1);
+      expect(health.configureCalls, 1);
+      expect(health.installCalls, 2);
     },
   );
 

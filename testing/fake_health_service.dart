@@ -28,7 +28,7 @@ class FakeHealthService implements AggregateHealthService {
 
   @override
   Future<void> installHealthConnect() async {
-    if (availability == HealthConnectAvailability.updateRequired) {
+    if (availability != HealthConnectAvailability.available) {
       installCalls++;
     }
   }

@@ -87,15 +87,11 @@ class _HealthConnectSettingsCardViewState
       error: (_, _) => Text('errorOccurred'.tr()),
       loading: () => Center(child: CircularProgressIndicator()),
       data: (data) {
-        if (data.availability == HealthConnectAvailability.unavailable) {
-          return const SizedBox.shrink();
-        }
-
-        if (data.availability == HealthConnectAvailability.updateRequired) {
+        if (data.availability != HealthConnectAvailability.available) {
           return Card(
             child: ListTile(
               title: Text('installHealthConnect'.tr()),
-              subtitle: Text('healthConnectInstallRequired'.tr()),
+              subtitle: Text('healthConnectInstallRequired'.tr(), style: Theme.of(context).textTheme.bodySmall),
               trailing: TextButton(
                 onPressed: () async {
                   try {
