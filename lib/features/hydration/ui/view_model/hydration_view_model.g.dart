@@ -34,7 +34,7 @@ final class HydrationViewModelProvider
 }
 
 String _$hydrationViewModelHash() =>
-    r'3a51e1c64b5bba0025b8d46186d2b3b7551c5625';
+    r'65ab429e6d09fbe4c33bc3969fb89a23b079ec5b';
 
 abstract class _$HydrationViewModel extends $AsyncNotifier<HydrationState> {
   FutureOr<HydrationState> build();

@@ -29,6 +29,8 @@ class AddWaterUsecase {
   }) async {
     final id = await _hydrationRepository.addWater(day.id, amount);
 
+    if (!await _aggregateHealthService.hasPermissions()) return;
+
     final now = DateTime.now();
 
     runHealthConnectSync(

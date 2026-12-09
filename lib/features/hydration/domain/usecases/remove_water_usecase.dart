@@ -29,6 +29,8 @@ class RemoveWaterUsecase {
   }) async {
     await _hydrationRepository.removeWater(dayId, historyItemId, amount);
 
+    if (!await _aggregateHealthService.hasPermissions()) return;
+
     runHealthConnectSync(
       operation: 'water deletion',
       synchronize: () =>
