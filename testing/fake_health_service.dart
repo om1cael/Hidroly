@@ -4,6 +4,8 @@ class FakeHealthService implements AggregateHealthService {
   final deletedHydrationRecordIds = <String>[];
   final writtenHydrationRecords =
       <({double amount, DateTime recordTime, String id})>[];
+  Future<bool>? writeHydrationDataOverride;
+  Future<void>? deleteHydrationDataOverride;
 
   @override
   Future<bool> askForReadWritePermission() {
@@ -36,12 +38,18 @@ class FakeHealthService implements AggregateHealthService {
       recordTime: recordTime,
       id: id,
     ));
+    if (writeHydrationDataOverride != null) {
+      return writeHydrationDataOverride!;
+    }
     return Future.value(true);
   }
 
   @override
   Future<void> deleteHydrationData(String clientRecordId) {
     deletedHydrationRecordIds.add(clientRecordId);
+    if (deleteHydrationDataOverride != null) {
+      return deleteHydrationDataOverride!;
+    }
     return Future.value();
   }
 }
