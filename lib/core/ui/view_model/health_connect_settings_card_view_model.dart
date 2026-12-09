@@ -22,7 +22,7 @@ class HealthConnectSettingsCardViewModel
     );
   }
 
-  void changeSyncState(bool enabled) async {
+  Future<void> changeSyncState(bool enabled) async {
     state = await AsyncValue.guard(
       () async => state.requireValue.copyWith(askForAppSettingsRedirect: false),
     );

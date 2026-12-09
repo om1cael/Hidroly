@@ -47,23 +47,6 @@ class _HealthConnectSettingsCardViewState
     ref.listen(healthConnectSettingsCardViewModelProvider, (previous, next) {
       if (previous == null || next.value == null) return;
 
-      if ((previous.hasValue && previous.requireValue.enabled) &&
-          !next.requireValue.enabled) {
-        showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: Text('important'.tr()),
-            content: Text('healthConnectDisable'.tr()),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text('understand'.tr()),
-              ),
-            ],
-          ),
-        );
-      }
-
       if ((previous.hasValue &&
               !previous.requireValue.askForAppSettingsRedirect) &&
           next.requireValue.askForAppSettingsRedirect) {
@@ -91,7 +74,10 @@ class _HealthConnectSettingsCardViewState
           return Card(
             child: ListTile(
               title: Text('installHealthConnect'.tr()),
-              subtitle: Text('healthConnectInstallRequired'.tr(), style: Theme.of(context).textTheme.bodySmall),
+              subtitle: Text(
+                'healthConnectInstallRequired'.tr(),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
               trailing: TextButton(
                 onPressed: () async {
                   try {
@@ -126,12 +112,27 @@ class _HealthConnectSettingsCardViewState
                 leading: CircleAvatar(child: Icon(Icons.power_settings_new)),
                 trailing: Switch(
                   value: data.enabled,
-                  onChanged: (value) {
-                    ref
-                        .read(
-                          healthConnectSettingsCardViewModelProvider.notifier,
-                        )
-                        .changeSyncState(value);
+                  onChanged: (value) async {
+                    final viewModel = ref.read(
+                      healthConnectSettingsCardViewModelProvider.notifier,
+                    );
+                    await viewModel.changeSyncState(value);
+
+                    if (!value && data.enabled && context.mounted) {
+                      showDialog(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: Text('important'.tr()),
+                          content: Text('healthConnectDisable'.tr()),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.of(context).pop(),
+                              child: Text('understand'.tr()),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
                   },
                 ),
               ),
