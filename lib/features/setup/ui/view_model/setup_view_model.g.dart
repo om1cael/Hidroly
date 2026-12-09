@@ -41,7 +41,7 @@ final class SetupViewModelProvider
   }
 }
 
-String _$setupViewModelHash() => r'03b147a064dc761e1c840bff98846cf062fdc6eb';
+String _$setupViewModelHash() => r'036c64aa751652a8994e32c38704c6a83b587cf5';
 
 abstract class _$SetupViewModel extends $Notifier<SetupState> {
   SetupState build();

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hidroly/core/ui/extensions/unit_system_ui_extension.dart';
+import 'package:hidroly/core/ui/view_model/health_connect_settings_card_view_model.dart';
 import 'package:hidroly/features/settings/ui/view/components/personal_goal_sheet.dart';
 import 'package:hidroly/features/settings/ui/view_model/personal_goal_sheet_view_model.dart';
 
@@ -12,6 +13,10 @@ class SettingsYouSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final personalGoalState = ref.watch(personalGoalSheetViewModelProvider);
+    final healthConnectState = ref.watch(
+      healthConnectSettingsCardViewModelProvider,
+    );
+    final showHealthConnect = healthConnectState.hasValue;
 
     return Card(
       child: Column(
@@ -42,13 +47,14 @@ class SettingsYouSection extends ConsumerWidget {
             trailing: Icon(Icons.chevron_right),
             onTap: () => context.push('/settings/notifications'),
           ),
-          ListTile(
-            title: Text('healthConnect'.tr()),
-            subtitle: Text('healthConnectShortDescription'.tr()),
-            leading: CircleAvatar(child: Icon(Icons.monitor_heart)),
-            trailing: Icon(Icons.chevron_right),
-            onTap: () => context.push('/settings/health-connect'),
-          ),
+          if (showHealthConnect)
+            ListTile(
+              title: Text('healthConnect'.tr()),
+              subtitle: Text('healthConnectShortDescription'.tr()),
+              leading: CircleAvatar(child: Icon(Icons.monitor_heart)),
+              trailing: Icon(Icons.chevron_right),
+              onTap: () => context.push('/settings/health-connect'),
+            ),
         ],
       ),
     );

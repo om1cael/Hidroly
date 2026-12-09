@@ -73,6 +73,7 @@ void main() {
       );
 
       final mockUseCase = container.read(completeSetupUseCaseProvider);
+
       
       when(() => mockUseCase.execute(any(), any()))
         .thenThrow(Exception(''));
@@ -80,6 +81,18 @@ void main() {
       await container.read(setupViewModelProvider.notifier).completeSetup("25", "65");
 
       expect(container.read(setupViewModelProvider), equals(SetupState.error('Exception: ')));
+    });
+
+    test('enters Health Connect setup after notifications', () {
+      final container = ProviderContainer.test();
+      final setupViewModel = container.read(setupViewModelProvider.notifier);
+      setupViewModel.goToNotificationsStage();
+      setupViewModel.goToHealthConnectStage();
+
+      expect(
+        container.read(setupViewModelProvider),
+        SetupState.healthConnect(),
+      );
     });
   });
 }

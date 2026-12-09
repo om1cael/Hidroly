@@ -41,7 +41,7 @@ final class HealthConnectSettingsCardViewModelProvider
 }
 
 String _$healthConnectSettingsCardViewModelHash() =>
-    r'c0b83338d76a7bacd06ccbd26a712eb78fd44e8c';
+    r'e6ea12429b6ed04c3e80a3f33b2f7cb7faea94d9';
 
 abstract class _$HealthConnectSettingsCardViewModel
     extends $AsyncNotifier<HealthConnectSettingsState> {

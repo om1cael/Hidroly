@@ -26,7 +26,7 @@ final class HealthConnectServiceProvider
         argument: null,
         retry: null,
         name: r'healthConnectServiceProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -55,4 +55,4 @@ final class HealthConnectServiceProvider
 }
 
 String _$healthConnectServiceHash() =>
-    r'495ce9243c70d15157c5850b4a41fe1bb3233f02';
+    r'cb07da66aa47f9cc2238d740304f061aee537a46';

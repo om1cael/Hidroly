@@ -26,9 +26,11 @@ class AddWaterUsecase {
 
   Future<void> execute(Day day, int amount) async {
     final id = await _hydrationRepository.addWater(day.id, amount);
-    
+
+    if (!await _aggregateHealthService.hasPermissions()) return;
+
     final now = DateTime.now();
-    
+
     await _aggregateHealthService.writeHydrationData(
       double.parse(amount.toString()), 
       DateTime(day.createdAt.year, day.createdAt.month, day.createdAt.day, now.hour, now.minute, now.second),

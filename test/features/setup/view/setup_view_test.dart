@@ -15,8 +15,10 @@ import 'package:hidroly/features/setup/ui/state/setup_state.dart';
 import 'package:hidroly/features/setup/ui/view/setup_view.dart';
 import 'package:hidroly/core/ui/components/number_input_form_field.dart';
 import 'package:hidroly/features/setup/ui/view_model/setup_view_model.dart';
+import 'package:hidroly/infra/health_connect/health_connect_service.dart';
 import 'package:mocktail/mocktail.dart';
 import '../../../../testing/infra/mock_notification_service.dart';
+import '../../../../testing/fake_health_service.dart';
 import '../../../../testing/usecases/mock_complete_setup_use_case.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -168,6 +170,9 @@ void main() {
             completeSetupUseCaseProvider.overrideWithValue(mockUseCase),
             localNotificationServiceProvider.overrideWithValue(
               mockNotificationService,
+            ),
+            healthConnectServiceProvider.overrideWithValue(
+              FakeHealthService(),
             ),
           ],
         ),

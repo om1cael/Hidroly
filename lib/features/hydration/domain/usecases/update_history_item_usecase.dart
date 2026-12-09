@@ -35,6 +35,8 @@ class UpdateHistoryItemUsecase {
       createdAt,
     );
 
+    if (!await _aggregateHealthService.hasPermissions()) return;
+
     final recordId = historyItemId.toString();
     await _aggregateHealthService.deleteHydrationData(recordId);
     final wasWritten = await _aggregateHealthService.writeHydrationData(

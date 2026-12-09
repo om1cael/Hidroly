@@ -25,13 +25,12 @@ class SetupViewModel extends _$SetupViewModel {
           .read(hydrationFormViewModelProvider.notifier)
           .mapToPerson(ageText, weightText);
 
-      final unitSystem = ref
-        .read(hydrationFormViewModelProvider)
-        .unit.first;
+      final unitSystem = ref.read(hydrationFormViewModelProvider).unit.first;
 
       state = SetupState.processing();
 
-      final setupResult = await ref.read(completeSetupUseCaseProvider)
+      final setupResult = await ref
+          .read(completeSetupUseCaseProvider)
           .execute(person, unitSystem);
 
       state = SetupState.done(dailyGoalClamped: setupResult.isClamped);
