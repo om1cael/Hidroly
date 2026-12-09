@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hidroly/core/ui/components/number_input_form_field.dart';
 import 'package:hidroly/core/domain/enums/unit_systems.dart';
 import 'package:hidroly/features/hydration/domain/entities/history_item.dart';
-import 'package:hidroly/core/ui/extensions/snack_bar_extension.dart';
 import 'package:hidroly/core/ui/extensions/unit_system_ui_extension.dart';
 import 'package:hidroly/features/hydration/ui/view_model/hydration_view_model.dart';
 
@@ -80,18 +79,7 @@ class HistoryItemCard extends ConsumerWidget {
 
                 await ref
                     .read(hydrationViewModelProvider.notifier)
-                    .removeWater(
-                      historyItem.id,
-                      historyItem.amount.ml,
-                      onSyncError: (_, _) {
-                        if (context.mounted) {
-                          context.showSnackBar(
-                            'healthConnectSyncError'.tr(),
-                            true,
-                          );
-                        }
-                      },
-                    );
+                    .removeWater(historyItem.id, historyItem.amount.ml);
               },
               icon: const Icon(Icons.delete),
             ),

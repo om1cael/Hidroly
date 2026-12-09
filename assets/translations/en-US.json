@@ -7,7 +7,6 @@
     "dailyGoalDisclaimerContent": "We've set your daily goal to a maximum of {suggestedAmount} to keep things within our recommended range. For personalized advice, feel free to consult a healthcare professional.",
     "understand": "I understand",
     "errorOccurred": "An error occurred",
-    "healthConnectSyncError": "Couldn't sync this change with Health Connect. Your local data was saved.",
     "setupError": "Oops. An error occurred while saving your informations.",
     "ok": "Ok",
     "inputRequired": "You must input your {requiredInput}",

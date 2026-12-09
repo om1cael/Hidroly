@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hidroly/core/domain/value_objects/cup_value.dart';
-import 'package:hidroly/core/ui/extensions/snack_bar_extension.dart';
 import 'package:hidroly/features/hydration/ui/extensions/date_time_formatting.dart';
 import 'package:hidroly/core/ui/extensions/unit_system_ui_extension.dart';
 import 'package:hidroly/features/hydration/ui/state/hydration_state.dart';
@@ -88,20 +87,20 @@ class _HydrationViewState extends ConsumerState<HydrationView> {
                               dailyGoal: data.day.dailyGoal.valueIn(data.unitSystem),
                               unitText: data.unitSystem.unitLabel,
                             ),
-
+                                
                             SizedBox(
                               height: 36,
                               child: ListView.separated(
                                 scrollDirection: .horizontal,
                                 shrinkWrap: true,
                                 itemCount: data.cups.length,
-                                itemBuilder: (context, index) {
+                                itemBuilder: (_, index) {
                                   final cup = data.cups[index];
-
+                              
                                   return InkWell(
                                     onLongPress: () => showModalBottomSheet(
                                       showDragHandle: true,
-                                      context: context,
+                                      context: context, 
                                       builder: (_) {
                                         return SafeArea(
                                           minimum: EdgeInsets.all(8),
@@ -120,40 +119,26 @@ class _HydrationViewState extends ConsumerState<HydrationView> {
                                             ],
                                           ),
                                         );
-                                      },
+                                      }
                                     ),
                                     child: CupButton(
                                       amount: cup.amount.toWater().valueIn(data.unitSystem),
                                       unit: data.unitSystem.unitLabel,
-                                      onPressed: () => ref
-                                          .read(
-                                            hydrationViewModelProvider.notifier,
-                                          )
-                                          .addWater(
-                                            cup.amount.value,
-                                            onSyncError: (_, _) {
-                                              if (context.mounted) {
-                                                context.showSnackBar(
-                                                  'healthConnectSyncError'.tr(),
-                                                  true,
-                                                );
-                                              }
-                                            },
-                                          ),
+                                      onPressed: () => ref.read(hydrationViewModelProvider.notifier).addWater(cup.amount.value),
                                     ),
                                   );
                                 },
                                 separatorBuilder: (_, _) => SizedBox(width: 12),
                               ),
-                            )
-                          ]
+                            ),
+                          ],
                         ),
                       ],
                     ),
                   ),
                 ),
-              ),
-            ],
+              )
+            ]
           ),
         ),
         floatingActionButton: FloatingActionButton(
@@ -186,7 +171,7 @@ class _HydrationViewState extends ConsumerState<HydrationView> {
 
   void showCupCreationModal(BuildContext context, HydrationState data) {
     _cupTextController.clear();
-
+    
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -205,7 +190,7 @@ class _HydrationViewState extends ConsumerState<HydrationView> {
             final status = ref
               .read(hydrationViewModelProvider.notifier)
               .validateCupValue(value);
-
+            
             switch(status) {
               case .noInput:
                 return 'inputRequired'.tr(namedArgs: {'requiredInput': 'cupValue'.tr().toLowerCase()});
@@ -216,11 +201,11 @@ class _HydrationViewState extends ConsumerState<HydrationView> {
           },
           onCreatePressed: () async {
             if(_formKey.currentState == null || !_formKey.currentState!.validate()) return;
-
+            
             await ref
-                .read(hydrationViewModelProvider.notifier)
-                .createCup(_cupTextController.text);
-
+              .read(hydrationViewModelProvider.notifier)
+              .createCup(_cupTextController.text);
+            
             if(context.mounted) {
               Navigator.of(context).pop();
             }

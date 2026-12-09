@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:drift/native.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -15,16 +13,12 @@ import 'package:hidroly/features/hydration/ui/view/components/cup_creation_form.
 import 'package:hidroly/features/hydration/ui/view/hydration_view.dart';
 import 'package:hidroly/features/hydration/ui/view/components/cup_button.dart';
 import 'package:hidroly/features/hydration/ui/view/components/hydration_progress_indicator.dart';
-import 'package:hidroly/infra/health_connect/health_connect_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
-import '../../../../../testing/fake_health_service.dart';
-
 void main() {
   late ProviderContainer container;
-  late FakeHealthService fakeHealthService;
 
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -37,14 +31,12 @@ void main() {
         InMemorySharedPreferencesAsync.withData({'unitSystem': 0});
 
     final appDatabase = AppDatabase(NativeDatabase.memory());
-    fakeHealthService = FakeHealthService();
     container = ProviderContainer(
       overrides: [
         appDatabaseProvider.overrideWith((ref) {
           ref.onDispose(appDatabase.close);
           return appDatabase;
         }),
-        healthConnectServiceProvider.overrideWith((ref) => fakeHealthService),
       ],
     );
 
@@ -212,30 +204,6 @@ void main() {
 
       expect(find.byType(CupButton), findsNothing);
     });
-
-    testWidgets(
-      'Should show sync failure while keeping local hydration update',
-      (tester) async {
-        await container.read(cupRepositoryProvider).save(500);
-        final healthWrite = Completer<bool>();
-        fakeHealthService.writeHydrationDataOverride = healthWrite.future;
-
-        await tester.pumpWidget(createTestWidget());
-        await tester.pumpAndSettle();
-        await tester.tap(find.byType(CupButton));
-        await tester.pumpAndSettle();
-
-        var day = await container.read(dayRepositoryProvider).read(1);
-        expect(day.currentAmount.ml, 500);
-
-        healthWrite.completeError(StateError('Health Connect unavailable'));
-        await tester.pumpAndSettle();
-
-        expect(find.text('healthConnectSyncError'), findsOneWidget);
-        day = await container.read(dayRepositoryProvider).read(1);
-        expect(day.currentAmount.ml, 500);
-      },
-    );
 
     testWidgets('Should translate the editor subtitle', (tester) async {
       await container.read(hydrationRepositoryProvider).addWater(1, 300);
