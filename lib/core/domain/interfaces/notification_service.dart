@@ -4,6 +4,7 @@ import 'package:hidroly/core/domain/enums/unit_systems.dart';
 abstract class NotificationService {
   Future<void> initialize();
   Future<void> showNotification(String title, String body, UnitSystem unitSystem);
+  Future<bool> isSchedulerScheduled();
   void setUpScheduler(String title, String body, int frequency);
   Future<void> askForPermission();
   bool isNotificationAllowed(TimeOfDay now, TimeOfDay wakeUpTime, TimeOfDay sleepTime);

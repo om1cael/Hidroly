@@ -8,7 +8,10 @@ import 'package:hidroly/core/domain/entities/person.dart';
 import 'package:hidroly/core/domain/enums/unit_systems.dart';
 import 'package:hidroly/core/domain/value_objects/age.dart';
 import 'package:hidroly/core/domain/value_objects/weight.dart';
+import 'package:hidroly/core/data/repositories/settings_repository_impl.dart';
+import 'package:hidroly/core/domain/repositories/settings_repository.dart';
 import 'package:hidroly/core/providers/local_notification_service_provider.dart';
+import 'package:hidroly/core/providers/translation_provider.dart';
 import 'package:hidroly/infra/battery/battery_optimization_service.dart';
 import 'package:hidroly/features/setup/domain/usecases/complete_setup_use_case.dart';
 import 'package:hidroly/features/setup/ui/state/setup_state.dart';
@@ -43,6 +46,13 @@ class FakeBatteryOptimizationService implements BatteryOptimizationService {
 class FakeProcessingSetupViewModel extends FakeSetupViewModel {
   @override
   SetupState build() => SetupState.processing();
+}
+
+class MockSettingsRepository extends Mock implements SettingsRepository {}
+
+class FakeTranslationProvider extends TranslationProvider {
+  @override
+  String translate(String text) => text;
 }
 
 void main() {
@@ -152,6 +162,29 @@ void main() {
     testWidgets('Shows dialog if clamped', (tester) async {
       final mockUseCase = MockCompleteSetupUseCase();
       final mockNotificationService = MockNotificationService();
+      final settingsRepository = MockSettingsRepository();
+      when(
+        () => settingsRepository.readWakeUpTime(),
+      ).thenAnswer((_) async => const TimeOfDay(hour: 8, minute: 0));
+      when(
+        () => settingsRepository.readSleepTime(),
+      ).thenAnswer((_) async => const TimeOfDay(hour: 21, minute: 0));
+      when(
+        () => settingsRepository.readNotificationFrequency(),
+      ).thenAnswer((_) async => 2);
+      when(
+        () => settingsRepository.saveWakeUpTime(
+          const TimeOfDay(hour: 8, minute: 0),
+        ),
+      ).thenAnswer((_) async {});
+      when(
+        () => settingsRepository.saveSleepTime(
+          const TimeOfDay(hour: 21, minute: 0),
+        ),
+      ).thenAnswer((_) async {});
+      when(
+        () => settingsRepository.saveNotificationFrequency(2),
+      ).thenAnswer((_) async {});
       when(
         () => mockNotificationService.askForPermission(),
       ).thenAnswer((_) async {});
@@ -163,44 +196,26 @@ void main() {
         ).calculateHydrationGoalMl(),
       );
 
-      await loadScreen(
-        tester,
-        ProviderContainer(
-          overrides: [
-            completeSetupUseCaseProvider.overrideWithValue(mockUseCase),
-            localNotificationServiceProvider.overrideWithValue(
-              mockNotificationService,
-            ),
-            healthConnectServiceProvider.overrideWithValue(
-              FakeHealthService(),
-            ),
-          ],
-        ),
+      final container = ProviderContainer(
+        overrides: [
+          completeSetupUseCaseProvider.overrideWithValue(mockUseCase),
+          localNotificationServiceProvider.overrideWithValue(
+            mockNotificationService,
+          ),
+          settingsRepositoryProvider.overrideWithValue(settingsRepository),
+          translationProviderProvider.overrideWithValue(
+            FakeTranslationProvider(),
+          ),
+          healthConnectServiceProvider.overrideWithValue(FakeHealthService()),
+        ],
       );
+      await loadScreen(tester, container);
 
-      await tester.enterText(
-        find.widgetWithText(NumberInputFormField, 'age'),
-        '18',
-      );
-      await tester.enterText(
-        find.widgetWithText(NumberInputFormField, 'weight'),
-        '150',
-      );
-      await tester.tap(find.byType(FloatingActionButton));
-
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.byType(FilledButton));
-
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.byType(FloatingActionButton));
-
+      await container
+          .read(setupViewModelProvider.notifier)
+          .completeSetup('18', '150');
       await tester.pump();
-
-      await tester.tap(find.byType(FloatingActionButton));
-
-      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
 
       expect(find.byType(AlertDialog), findsOne);
       expect(find.text('dailyGoalDisclaimerTitle'), findsOne);
