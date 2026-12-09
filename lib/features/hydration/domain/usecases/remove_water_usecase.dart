@@ -25,7 +25,9 @@ class RemoveWaterUsecase {
 
   Future<void> execute(int dayId, int historyItemId, int amount) async {
     await _hydrationRepository.removeWater(dayId, historyItemId, amount);
-    
+
+    if (!await _aggregateHealthService.hasPermissions()) return;
+
     await _aggregateHealthService.deleteHydrationData(
       historyItemId.toString()
     );

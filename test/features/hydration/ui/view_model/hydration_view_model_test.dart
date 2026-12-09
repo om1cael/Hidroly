@@ -68,6 +68,33 @@ void main() {
       expect(newState.history, hasLength(1));
     });
 
+    test('keeps local changes while sync is disabled', () async {
+      await container.read(hydrationViewModelProvider.future);
+      fakeHealthService.permissionsGranted = false;
+      final viewModel = container.read(hydrationViewModelProvider.notifier);
+
+      await viewModel.addWater(250);
+      var state = await container.read(hydrationViewModelProvider.future);
+      final historyItem = state.history.single;
+      expect(state.day.currentAmount.ml, 250);
+      expect(fakeHealthService.writtenHydrationRecords, isEmpty);
+
+      await viewModel.updateHistoryItem(
+        historyItem.id,
+        500,
+        DateTime(2026, 1, 1, 8),
+      );
+      state = await container.read(hydrationViewModelProvider.future);
+      expect(state.day.currentAmount.ml, 500);
+
+      await viewModel.removeWater(historyItem.id, 500);
+      state = await container.read(hydrationViewModelProvider.future);
+      expect(state.day.currentAmount.ml, 0);
+      expect(state.history, isEmpty);
+      expect(fakeHealthService.deletedHydrationRecordIds, isEmpty);
+      expect(fakeHealthService.writtenHydrationRecords, isEmpty);
+    });
+
     test(
       'updateHistoryItem persists amount and time and reloads state',
       () async {

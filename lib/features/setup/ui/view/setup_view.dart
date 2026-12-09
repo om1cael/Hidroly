@@ -207,8 +207,13 @@ class _SetupViewState extends ConsumerState<SetupView> {
           child: Icon(Icons.navigate_next),
         ),
         notifications: () => FloatingActionButton(
-          onPressed: () {
-            ref.read(setupViewModelProvider.notifier).goToHealthConnectStage();
+          onPressed: () async {
+            await ref
+                .read(setupViewModelProvider.notifier)
+                .goToHealthConnectStage(
+                  ageTextController.text,
+                  weightTextController.text,
+                );
           },
           child: Icon(Icons.navigate_next),
         ),
