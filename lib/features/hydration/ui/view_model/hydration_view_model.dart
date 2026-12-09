@@ -10,6 +10,7 @@ import 'package:hidroly/features/hydration/data/repositories/history_item_reposi
 import 'package:hidroly/features/hydration/domain/usecases/add_water_usecase.dart';
 import 'package:hidroly/features/hydration/domain/usecases/remove_water_usecase.dart';
 import 'package:hidroly/features/hydration/domain/usecases/update_history_item_usecase.dart';
+import 'package:hidroly/infra/health_connect/health_connect_sync_runner.dart';
 import 'package:hidroly/core/domain/value_objects/cup_value.dart';
 import 'package:hidroly/features/hydration/ui/state/hydration_state.dart';
 import 'package:result_dart/result_dart.dart';
@@ -70,20 +71,36 @@ class HydrationViewModel extends _$HydrationViewModel {
     return day;
   }
 
-  Future<void> addWater(int amount) async {
-    await ref
-        .read(addWaterUsecaseProvider)
-        .execute(state.requireValue.day, amount);
-
-    ref.invalidateSelf();
+  Future<void> addWater(
+    int amount, {
+    required HealthConnectSyncErrorCallback onSyncError,
+  }) async {
+    try {
+      await ref
+          .read(addWaterUsecaseProvider)
+          .execute(state.requireValue.day, amount, onSyncError: onSyncError);
+    } finally {
+      ref.invalidateSelf();
+    }
   }
 
-  Future<void> removeWater(int historyItemId, int amount) async {
-    await ref
-        .read(removeWaterUsecaseProvider)
-        .execute(state.requireValue.day.id, historyItemId, amount);
-
-    ref.invalidateSelf();
+  Future<void> removeWater(
+    int historyItemId,
+    int amount, {
+    required HealthConnectSyncErrorCallback onSyncError,
+  }) async {
+    try {
+      await ref
+          .read(removeWaterUsecaseProvider)
+          .execute(
+            state.requireValue.day.id,
+            historyItemId,
+            amount,
+            onSyncError: onSyncError,
+          );
+    } finally {
+      ref.invalidateSelf();
+    }
   }
 
   Future<void> updateHistoryItem(
