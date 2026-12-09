@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidroly/core/domain/entities/person.dart';
@@ -13,6 +15,15 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../../../testing/fake_health_service.dart';
 import '../../../../testing/usecases/mock_complete_setup_use_case.dart';
+
+class DelayedAvailabilityHealthService extends FakeHealthService {
+  final Completer<HealthConnectAvailability> availabilityRequest =
+      Completer<HealthConnectAvailability>();
+
+  @override
+  Future<HealthConnectAvailability> getAvailability() =>
+      availabilityRequest.future;
+}
 
 class ErrorSetupViewModel extends SetupViewModel {
   @override
@@ -104,9 +115,9 @@ void main() {
         () => mockUseCase.execute(any(), any()),
       ).thenAnswer((_) async => hydrationGoal);
 
-      await container
-          .read(setupViewModelProvider.notifier)
-          .goToHealthConnectStage('25', '65');
+      final setupViewModel = container.read(setupViewModelProvider.notifier);
+      setupViewModel.goToNotificationsStage();
+      await setupViewModel.goToHealthConnectStage('25', '65');
 
       expect(
         container.read(setupViewModelProvider),
@@ -123,13 +134,51 @@ void main() {
         ],
       );
 
-      await container
-          .read(setupViewModelProvider.notifier)
-          .goToHealthConnectStage('25', '65');
+      final setupViewModel = container.read(setupViewModelProvider.notifier);
+      setupViewModel.goToNotificationsStage();
+      await setupViewModel.goToHealthConnectStage('25', '65');
 
       expect(
         container.read(setupViewModelProvider),
         SetupState.healthConnect(),
+      );
+    });
+
+    test('ignores repeated taps while checking availability', () async {
+      final healthService = DelayedAvailabilityHealthService();
+      final mockUseCase = MockCompleteSetupUseCase();
+      final container = ProviderContainer.test(
+        overrides: [
+          healthConnectServiceProvider.overrideWithValue(healthService),
+          completeSetupUseCaseProvider.overrideWithValue(mockUseCase),
+        ],
+      );
+      final hydrationGoal = Person(
+        age: Age(25),
+        weight: Weight.kg(65),
+      ).calculateHydrationGoalMl();
+      when(
+        () => mockUseCase.execute(any(), any()),
+      ).thenAnswer((_) async => hydrationGoal);
+
+      final setupViewModel = container.read(setupViewModelProvider.notifier);
+      setupViewModel.goToNotificationsStage();
+      final firstTap = setupViewModel.goToHealthConnectStage('25', '65');
+      expect(
+        container.read(setupViewModelProvider),
+        SetupState.processing(),
+      );
+
+      await setupViewModel.goToHealthConnectStage('25', '65');
+      healthService.availabilityRequest.complete(
+        HealthConnectAvailability.unavailable,
+      );
+      await firstTap;
+
+      verify(() => mockUseCase.execute(any(), any())).called(1);
+      expect(
+        container.read(setupViewModelProvider),
+        SetupState.done(dailyGoalClamped: false),
       );
     });
   });

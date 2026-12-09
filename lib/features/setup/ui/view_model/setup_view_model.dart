@@ -18,16 +18,26 @@ class SetupViewModel extends _$SetupViewModel {
   }
 
   Future<void> goToHealthConnectStage(String ageText, String weightText) async {
-    final availability = await ref
-        .read(healthConnectServiceProvider)
-        .getAvailability();
-
-    if (availability == HealthConnectAvailability.unavailable) {
-      await completeSetup(ageText, weightText);
+    if (!state.maybeWhen(notifications: () => true, orElse: () => false)) {
       return;
     }
 
-    state = SetupState.healthConnect();
+    state = SetupState.processing();
+
+    try {
+      final availability = await ref
+          .read(healthConnectServiceProvider)
+          .getAvailability();
+
+      if (availability == HealthConnectAvailability.unavailable) {
+        await completeSetup(ageText, weightText);
+        return;
+      }
+
+      state = SetupState.healthConnect();
+    } on Exception catch (e) {
+      state = SetupState.error(e.toString());
+    }
   }
 
   Future<void> completeSetup(String ageText, String weightText) async {
