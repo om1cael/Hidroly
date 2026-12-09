@@ -146,11 +146,6 @@ class LocalNotificationService implements NotificationService {
           actionType: .SilentBackgroundAction,
         ),
         NotificationActionButton(
-          key: 'water_bottle',
-          label: unitSystem == .metric ? '500 ml' : '17 oz',
-          actionType: .SilentBackgroundAction,
-        ),
-        NotificationActionButton(
           key: 'water_custom',
           label: 'Custom',
           requireInputText: true,
