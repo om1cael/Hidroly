@@ -38,10 +38,11 @@ class UpdateHistoryItemUsecase {
     if (!await _aggregateHealthService.hasPermissions()) return;
 
     final recordId = historyItemId.toString();
-    final wasDeleted = await _aggregateHealthService.deleteHydrationData(
+    final deleteResult = await _aggregateHealthService.deleteHydrationData(
       recordId,
     );
-    if (!wasDeleted) {
+    if (deleteResult == HealthConnectDeleteResult.skipped) return;
+    if (deleteResult == HealthConnectDeleteResult.failed) {
       throw StateError('Failed to delete hydration data in Health Connect');
     }
 

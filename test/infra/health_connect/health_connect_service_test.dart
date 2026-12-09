@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:health/health.dart';
 import 'package:hidroly/core/domain/enums/health_connect_availability.dart';
+import 'package:hidroly/core/domain/interfaces/aggregate_health_service.dart';
 import 'package:hidroly/infra/health_connect/health_connect_service.dart';
 
 class FakeHealth extends Fake implements Health {
@@ -152,7 +153,10 @@ void main() {
         await service.writeHydrationData(250, DateTime(2026), 'record'),
         isFalse,
       );
-      expect(await service.deleteHydrationData('record'), isFalse);
+      expect(
+        await service.deleteHydrationData('record'),
+        HealthConnectDeleteResult.skipped,
+      );
       await service.installHealthConnect();
 
       expect(health.installCalls, 1);
@@ -171,7 +175,10 @@ void main() {
       await service.writeHydrationData(250, DateTime(2026), 'record'),
       isFalse,
     );
-    expect(await service.deleteHydrationData('record'), isFalse);
+    expect(
+      await service.deleteHydrationData('record'),
+      HealthConnectDeleteResult.skipped,
+    );
     await service.revokePermissions();
 
     expect(health.requestAuthorizationCalls, 0);
@@ -188,7 +195,10 @@ void main() {
       await service.writeHydrationData(250, DateTime(2026), 'record'),
       isFalse,
     );
-    expect(await service.deleteHydrationData('record'), isFalse);
+    expect(
+      await service.deleteHydrationData('record'),
+      HealthConnectDeleteResult.skipped,
+    );
 
     expect(health.hasPermissionsCalls, 2);
     expect(health.writeCalls, 0);
@@ -205,7 +215,10 @@ void main() {
       await service.writeHydrationData(250, DateTime(2026), 'record'),
       isFalse,
     );
-    expect(await service.deleteHydrationData('record'), isFalse);
+    expect(
+      await service.deleteHydrationData('record'),
+      HealthConnectDeleteResult.skipped,
+    );
 
     expect(health.revokeCalls, 1);
     expect(health.hasPermissionsCalls, 1);
@@ -229,7 +242,10 @@ void main() {
   test('reports failed Health Connect record deletion', () async {
     health.deleteResult = false;
 
-    expect(await service.deleteHydrationData('record'), isFalse);
+    expect(
+      await service.deleteHydrationData('record'),
+      HealthConnectDeleteResult.failed,
+    );
     expect(health.deleteCalls, 1);
   });
 

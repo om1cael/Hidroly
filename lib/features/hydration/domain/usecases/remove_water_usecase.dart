@@ -32,10 +32,13 @@ class RemoveWaterUsecase {
     runHealthConnectSync(
       operation: 'water deletion',
       synchronize: () async {
-        final wasDeleted = await _aggregateHealthService.deleteHydrationData(
+        if (!await _aggregateHealthService.hasPermissions()) return;
+
+        final result = await _aggregateHealthService.deleteHydrationData(
           historyItemId.toString(),
         );
-        if (!wasDeleted) {
+        if (result == HealthConnectDeleteResult.skipped) return;
+        if (result == HealthConnectDeleteResult.failed) {
           throw StateError('Health Connect did not delete the water record');
         }
       },

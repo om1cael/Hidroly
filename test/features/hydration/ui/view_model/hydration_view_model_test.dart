@@ -7,6 +7,7 @@ import 'package:hidroly/core/data/db/app_database.dart';
 import 'package:hidroly/core/data/repositories/day_repository_impl.dart';
 import 'package:hidroly/core/domain/entities/day.dart';
 import 'package:hidroly/core/domain/enums/unit_systems.dart';
+import 'package:hidroly/core/domain/interfaces/aggregate_health_service.dart';
 import 'package:hidroly/core/ui/enums/input_status.dart';
 import 'package:hidroly/core/domain/value_objects/water.dart';
 import 'package:hidroly/features/hydration/ui/view_model/hydration_view_model.dart';
@@ -190,7 +191,7 @@ void main() {
 
         var state = await container.read(hydrationViewModelProvider.future);
         final historyItem = state.history.single;
-        final healthDelete = Completer<bool>();
+        final healthDelete = Completer<HealthConnectDeleteResult>();
         fakeHealthService.deleteHydrationDataOverride = healthDelete.future;
 
         await viewModel.removeWater(
@@ -203,7 +204,7 @@ void main() {
         expect(state.day.currentAmount.ml, 0);
         expect(state.history, isEmpty);
 
-        healthDelete.complete(true);
+        healthDelete.complete(HealthConnectDeleteResult.deleted);
       },
     );
 
@@ -219,12 +220,13 @@ void main() {
         );
         final historyItem = stateBeforeRemoval.history.single;
         final permissionCheck = Completer<bool>();
+        var syncErrorReported = false;
         fakeHealthService.hasPermissionsOverride = permissionCheck.future;
 
         await viewModel.removeWater(
           historyItem.id,
           historyItem.amount.ml,
-          onSyncError: (_, _) {},
+          onSyncError: (_, _) => syncErrorReported = true,
         );
 
         final state = await container.read(hydrationViewModelProvider.future);
@@ -232,6 +234,9 @@ void main() {
         expect(state.history, isEmpty);
 
         permissionCheck.complete(false);
+        await Future<void>.delayed(Duration.zero);
+        expect(syncErrorReported, isFalse);
+        expect(fakeHealthService.deletedHydrationRecordIds, isEmpty);
       },
     );
 
@@ -246,7 +251,7 @@ void main() {
         );
         final historyItem = stateBeforeRemoval.history.single;
         final failure = StateError('Health Connect unavailable');
-        final healthDelete = Completer<bool>();
+        final healthDelete = Completer<HealthConnectDeleteResult>();
         final reportedFailure = Completer<Object>();
         fakeHealthService.deleteHydrationDataOverride = healthDelete.future;
 
@@ -255,6 +260,7 @@ void main() {
           historyItem.amount.ml,
           onSyncError: (error, _) => reportedFailure.complete(error),
         );
+        await Future<void>.delayed(Duration.zero);
         healthDelete.completeError(failure);
 
         expect(await reportedFailure.future, same(failure));
@@ -273,7 +279,9 @@ void main() {
       );
       final historyItem = stateBeforeRemoval.history.single;
       final reportedFailure = Completer<Object>();
-      fakeHealthService.deleteHydrationDataOverride = Future.value(false);
+      fakeHealthService.deleteHydrationDataOverride = Future.value(
+        HealthConnectDeleteResult.failed,
+      );
 
       await viewModel.removeWater(
         historyItem.id,

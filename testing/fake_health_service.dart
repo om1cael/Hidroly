@@ -10,7 +10,7 @@ class FakeHealthService implements AggregateHealthService {
       <({double amount, DateTime recordTime, String id})>[];
   Future<bool>? hasPermissionsOverride;
   Future<bool>? writeHydrationDataOverride;
-  Future<bool>? deleteHydrationDataOverride;
+  Future<HealthConnectDeleteResult>? deleteHydrationDataOverride;
 
   @override
   Future<HealthConnectAvailability> getAvailability() {
@@ -71,13 +71,15 @@ class FakeHealthService implements AggregateHealthService {
   }
 
   @override
-  Future<bool> deleteHydrationData(String clientRecordId) async {
-    if (!await hasPermissions()) return false;
+  Future<HealthConnectDeleteResult> deleteHydrationData(
+    String clientRecordId,
+  ) async {
+    if (!await hasPermissions()) return HealthConnectDeleteResult.skipped;
 
     deletedHydrationRecordIds.add(clientRecordId);
     if (deleteHydrationDataOverride != null) {
       return await deleteHydrationDataOverride!;
     }
-    return true;
+    return HealthConnectDeleteResult.deleted;
   }
 }

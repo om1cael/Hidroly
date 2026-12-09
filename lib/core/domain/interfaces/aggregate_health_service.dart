@@ -1,5 +1,7 @@
 import 'package:hidroly/core/domain/enums/health_connect_availability.dart';
 
+enum HealthConnectDeleteResult { deleted, skipped, failed }
+
 abstract class AggregateHealthService {
   Future<HealthConnectAvailability> getAvailability();
   Future<void> initialize();
@@ -10,7 +12,7 @@ abstract class AggregateHealthService {
     DateTime recordTime,
     String id,
   );
-  Future<bool> deleteHydrationData(String clientRecordId);
+  Future<HealthConnectDeleteResult> deleteHydrationData(String clientRecordId);
   Future<bool> hasPermissions();
   Future<void> revokePermissions();
 }
