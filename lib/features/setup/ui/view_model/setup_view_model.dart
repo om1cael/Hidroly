@@ -1,6 +1,5 @@
 import 'package:hidroly/core/providers/local_notification_service_provider.dart';
 import 'package:hidroly/core/ui/view_model/hydration_form_view_model.dart';
-import 'package:hidroly/core/ui/view_model/notification_settings_card_view_model.dart';
 import 'package:hidroly/features/setup/domain/usecases/complete_setup_use_case.dart';
 import 'package:hidroly/features/setup/ui/state/setup_state.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -33,11 +32,6 @@ class SetupViewModel extends _$SetupViewModel {
       final setupResult = await ref
           .read(completeSetupUseCaseProvider)
           .execute(person, unitSystem);
-
-      await ref.read(notificationSettingsCardViewModelProvider.future);
-      await ref
-          .read(notificationSettingsCardViewModelProvider.notifier)
-          .saveSettings();
 
       state = SetupState.done(dailyGoalClamped: setupResult.isClamped);
     } on Exception catch (e) {

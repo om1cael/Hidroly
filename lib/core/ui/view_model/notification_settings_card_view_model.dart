@@ -20,7 +20,7 @@ class NotificationSettingsCardViewModel extends _$NotificationSettingsCardViewMo
     );
   }
 
-  Future<void> saveSettings() async {
+  void saveSettings() async {
     final settingsRepository = ref.read(settingsRepositoryProvider);
     final translationProvider = ref.read(translationProviderProvider);
 
