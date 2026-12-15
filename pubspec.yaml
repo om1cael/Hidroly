@@ -1,7 +1,7 @@
 name: hidroly
 description: "A new Flutter project."
 publish_to: 'none'
-version: 2.4.0-rc.1+25
+version: 2.4.0+26
 
 environment:
   sdk: ^3.11.0
