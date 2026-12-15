@@ -1,0 +1,7 @@
+* You can now edit your hydration history entries.
+* Set custom drink amounts directly from notifications.
+* Improved personal goal settings for an easier experience.
+* More reliable hydration reminders and notifications.
+* Improved Health Connect synchronization and compatibility.
+* Better battery settings guidance to help keep reminders running.
+* Updated translations and general improvements.
