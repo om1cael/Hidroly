@@ -6,8 +6,7 @@
   <a href="https://apt.izzysoft.de/fdroid/index/apk/com.om1cael.hidroly"><img alt="Get it on IzzyOnDroid" src="https://img.shields.io/endpoint?url=https://apt.izzysoft.de/fdroid/api/v1/shield/com.om1cael.hidroly&label=IzzyOnDroid"></a>
   <a href="https://hosted.weblate.org/engage/hidroly/"><img src="https://hosted.weblate.org/widget/hidroly/svg-badge.svg" alt="Translation status"></a>
   
-  <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/om1cael/Hidroly/merge_sentinel.yaml?label=Merge%20Sentinel">
-  <img alt="GitHub Sponsors" src="https://img.shields.io/github/sponsors/om1cael">
+  <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/om1cael/Hidroly/d_man.yaml?label=D-Man">
   <img alt="GPL-3.0 license" src="https://img.shields.io/github/license/om1cael/hidroly">
 </div>
 
@@ -15,6 +14,7 @@
 <ul>
   <li><a href="#screenshots">Screenshots</a></li>
   <li><a href="#features">Features</a></li>
+  <li><a href="#installation">Installation</a></li>
   <li><a href="#getting-started">Getting Started</a></li>
   <li><a href="#contributions">Contributions</a></li>
   <li><a href="#license">License</a></li>
@@ -31,6 +31,9 @@
 * 🌍 **Unit System Support**: Switch between the Metric and Imperial systems.
 * ⚡ **Offline**: Fast perfomance, with the bonus of no data being sent over the Internet.
 * 🔗 **Health Connect Integration**: Seamlessly sync water intake data to Android's Health Connect, sharing records securely and offline with other health apps.
+
+## Installation
+Hidroly is available on [F-Droid](https://f-droid.org/packages/com.om1cael.hidroly/), [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/com.om1cael.hidroly), [GitHub](http://github.com/om1cael/Hidroly/releases/latest) and the [Google Play Store](https://play.google.com/store/apps/details?id=com.om1cael.hidroly).
 
 ## Getting Started
 The project pins its Flutter SDK in [.fvmrc](.fvmrc). Install [FVM](https://fvm.app/) and the Android SDK, then check out the repository:
