@@ -22,8 +22,9 @@ int? waterAmountFromNotificationInput(String input, UnitSystem unitSystem) {
   if (amount == null ||
       !amount.isFinite ||
       amount < minAmount ||
-      amount > maxAmount)
+      amount > maxAmount) {
     return null;
+  }
 
   return unitSystem == UnitSystem.metric
       ? Water.ml(amount.round()).ml
