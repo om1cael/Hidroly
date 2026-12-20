@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hidroly/core/domain/repositories/settings_repository.dart';
 import 'package:hidroly/core/domain/usecases/save_notification_settings_use_case.dart';

@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hidroly/features/settings/ui/view/components/backup_section.dart';
 import 'package:hidroly/features/settings/ui/view/components/general_section.dart';
