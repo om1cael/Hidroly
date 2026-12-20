@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'history_item.dart';
@@ -9,6 +9,7 @@ part of 'history_item.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $HistoryItemCopyWith<HistoryItem> get copyWith => _$HistoryItemCopyWithImpl<Hist
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HistoryItem&&(identical(other.id, id) || other.id == id)&&(identical(other.dayId, dayId) || other.dayId == dayId)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  final _this = this as HistoryItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HistoryItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.dayId, _this.dayId) || other.dayId == _this.dayId)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,dayId,amount,createdAt);
+int get hashCode {
+  final _this = this as HistoryItem;
+  return Object.hash(runtimeType,_this.id,_this.dayId,_this.amount,_this.createdAt);
+}
 
 @override
 String toString() {
-  return 'HistoryItem(id: $id, dayId: $dayId, amount: $amount, createdAt: $createdAt)';
+  final _this = this as HistoryItem;
+  return 'HistoryItem(id: ${_this.id}, dayId: ${_this.dayId}, amount: ${_this.amount}, createdAt: ${_this.createdAt})';
 }
 
 
@@ -63,7 +69,7 @@ class _$HistoryItemCopyWithImpl<$Res>
 /// Create a copy of HistoryItem
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? dayId = null,Object? amount = null,Object? createdAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(HistoryItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,dayId: null == dayId ? _self.dayId : dayId // ignore: cast_nullable_to_non_nullable
 as int,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
@@ -227,16 +233,18 @@ _$HistoryItemCopyWith<_HistoryItem> get copyWith => __$HistoryItemCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HistoryItem&&(identical(other.id, id) || other.id == id)&&(identical(other.dayId, dayId) || other.dayId == dayId)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HistoryItem&&(identical(other.id, id) || other.id == id)&&(identical(other.dayId, dayId) || other.dayId == dayId)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,dayId,amount,createdAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,dayId,amount,createdAt);
+}
 
 @override
 String toString() {
-  return 'HistoryItem(id: $id, dayId: $dayId, amount: $amount, createdAt: $createdAt)';
+    return 'HistoryItem(id: $id, dayId: $dayId, amount: $amount, createdAt: $createdAt)';
 }
 
 

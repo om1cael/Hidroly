@@ -42,7 +42,7 @@ val canSign = keyAliasVar.isNotEmpty() && keyPasswordVar.isNotEmpty()
 
 android {
     namespace = "com.om1cael.hidroly"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     dependenciesInfo {

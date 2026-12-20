@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'summary_state.dart';
@@ -9,6 +9,7 @@ part of 'summary_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $SummaryStateCopyWith<SummaryState> get copyWith => _$SummaryStateCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SummaryState&&(identical(other.totalDrunk, totalDrunk) || other.totalDrunk == totalDrunk)&&(identical(other.dailyAverage, dailyAverage) || other.dailyAverage == dailyAverage)&&(identical(other.streak, streak) || other.streak == streak)&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem)&&(identical(other.chartSelection, chartSelection) || other.chartSelection == chartSelection)&&const DeepCollectionEquality().equals(other.chartData, chartData));
+  final _this = this as SummaryState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SummaryState&&(identical(other.totalDrunk, _this.totalDrunk) || other.totalDrunk == _this.totalDrunk)&&(identical(other.dailyAverage, _this.dailyAverage) || other.dailyAverage == _this.dailyAverage)&&(identical(other.streak, _this.streak) || other.streak == _this.streak)&&(identical(other.unitSystem, _this.unitSystem) || other.unitSystem == _this.unitSystem)&&(identical(other.chartSelection, _this.chartSelection) || other.chartSelection == _this.chartSelection)&&const DeepCollectionEquality().equals(other.chartData, _this.chartData));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,totalDrunk,dailyAverage,streak,unitSystem,chartSelection,const DeepCollectionEquality().hash(chartData));
+int get hashCode {
+  final _this = this as SummaryState;
+  return Object.hash(runtimeType,_this.totalDrunk,_this.dailyAverage,_this.streak,_this.unitSystem,_this.chartSelection,const DeepCollectionEquality().hash(_this.chartData));
+}
 
 @override
 String toString() {
-  return 'SummaryState(totalDrunk: $totalDrunk, dailyAverage: $dailyAverage, streak: $streak, unitSystem: $unitSystem, chartSelection: $chartSelection, chartData: $chartData)';
+  final _this = this as SummaryState;
+  return 'SummaryState(totalDrunk: ${_this.totalDrunk}, dailyAverage: ${_this.dailyAverage}, streak: ${_this.streak}, unitSystem: ${_this.unitSystem}, chartSelection: ${_this.chartSelection}, chartData: ${_this.chartData})';
 }
 
 
@@ -63,7 +69,7 @@ class _$SummaryStateCopyWithImpl<$Res>
 /// Create a copy of SummaryState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? totalDrunk = null,Object? dailyAverage = null,Object? streak = null,Object? unitSystem = null,Object? chartSelection = null,Object? chartData = null,}) {
-  return _then(_self.copyWith(
+  return _then(SummaryState(
 totalDrunk: null == totalDrunk ? _self.totalDrunk : totalDrunk // ignore: cast_nullable_to_non_nullable
 as Water,dailyAverage: null == dailyAverage ? _self.dailyAverage : dailyAverage // ignore: cast_nullable_to_non_nullable
 as Water,streak: null == streak ? _self.streak : streak // ignore: cast_nullable_to_non_nullable
@@ -211,7 +217,7 @@ return $default(_that.totalDrunk,_that.dailyAverage,_that.streak,_that.unitSyste
 
 
 class _SummaryState implements SummaryState {
-  const _SummaryState({this.totalDrunk = const Water.zero(), this.dailyAverage = const Water.zero(), this.streak = 0, this.unitSystem = UnitSystem.metric, this.chartSelection = ChartSelection.weekly, required final  List<Map<String, dynamic>> chartData}): _chartData = chartData;
+  const _SummaryState({this.totalDrunk = const Water.zero(), this.dailyAverage = const Water.zero(), this.streak = 0, this.unitSystem = UnitSystem.metric, this.chartSelection = ChartSelection.weekly, required  List<Map<String, dynamic>> chartData}): _chartData = chartData;
   
 
 @override@JsonKey() final  Water totalDrunk;
@@ -237,16 +243,18 @@ _$SummaryStateCopyWith<_SummaryState> get copyWith => __$SummaryStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SummaryState&&(identical(other.totalDrunk, totalDrunk) || other.totalDrunk == totalDrunk)&&(identical(other.dailyAverage, dailyAverage) || other.dailyAverage == dailyAverage)&&(identical(other.streak, streak) || other.streak == streak)&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem)&&(identical(other.chartSelection, chartSelection) || other.chartSelection == chartSelection)&&const DeepCollectionEquality().equals(other._chartData, _chartData));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SummaryState&&(identical(other.totalDrunk, totalDrunk) || other.totalDrunk == totalDrunk)&&(identical(other.dailyAverage, dailyAverage) || other.dailyAverage == dailyAverage)&&(identical(other.streak, streak) || other.streak == streak)&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem)&&(identical(other.chartSelection, chartSelection) || other.chartSelection == chartSelection)&&const DeepCollectionEquality().equals(other.chartData, _chartData));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,totalDrunk,dailyAverage,streak,unitSystem,chartSelection,const DeepCollectionEquality().hash(_chartData));
+int get hashCode {
+    return Object.hash(runtimeType,totalDrunk,dailyAverage,streak,unitSystem,chartSelection,const DeepCollectionEquality().hash(_chartData));
+}
 
 @override
 String toString() {
-  return 'SummaryState(totalDrunk: $totalDrunk, dailyAverage: $dailyAverage, streak: $streak, unitSystem: $unitSystem, chartSelection: $chartSelection, chartData: $chartData)';
+    return 'SummaryState(totalDrunk: $totalDrunk, dailyAverage: $dailyAverage, streak: $streak, unitSystem: $unitSystem, chartSelection: $chartSelection, chartData: $chartData)';
 }
 
 

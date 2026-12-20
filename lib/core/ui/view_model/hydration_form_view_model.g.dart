@@ -48,7 +48,7 @@ abstract class _$HydrationFormViewModel extends $Notifier<HydrationFormState> {
   HydrationFormState build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<HydrationFormState, HydrationFormState>;
     final element =
         ref.element
@@ -58,6 +58,6 @@ abstract class _$HydrationFormViewModel extends $Notifier<HydrationFormState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
