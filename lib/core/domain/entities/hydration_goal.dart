@@ -9,8 +9,8 @@ class HydrationGoal with _$HydrationGoal {
     required this.clampedGoal,
   });
 
-  @override final int rawDailyGoal;
-  @override final int clampedGoal;
+  final int rawDailyGoal;
+  final int clampedGoal;
 
   bool get isClamped => rawDailyGoal != clampedGoal;
 }

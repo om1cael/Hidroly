@@ -13,8 +13,8 @@ class Person with _$Person {
     required this.weight,
   });
 
-  @override final Age age;
-  @override final Weight weight;
+  final Age age;
+  final Weight weight;
 
   HydrationGoal calculateHydrationGoalMl() {
     int mlPerKg = _getMlPerKg();
