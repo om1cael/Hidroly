@@ -15,11 +15,16 @@ import 'package:workmanager/workmanager.dart';
 /// Imperial input is interpreted as fluid ounces; metric input as milliliters.
 int? waterAmountFromNotificationInput(String input, UnitSystem unitSystem) {
   final amount = double.tryParse(input.trim().replaceAll(',', '.'));
-  
+
   final minAmount = CupValue.minValueFor(unitSystem);
   final maxAmount = CupValue.maxValueFor(unitSystem);
 
-  if (amount == null || !amount.isFinite || amount < minAmount || amount > maxAmount) return null;
+  if (amount == null ||
+      !amount.isFinite ||
+      amount < minAmount ||
+      amount > maxAmount) {
+    return null;
+  }
 
   return unitSystem == UnitSystem.metric
       ? Water.ml(amount.round()).ml
@@ -36,8 +41,12 @@ void callbackDispatcher() {
     final body = inputData['body'];
 
     final dayRepository = providerContainer.read(dayRepositoryProvider);
-    final notificationService = providerContainer.read(localNotificationServiceProvider);
-    final settingsRepository = providerContainer.read(settingsRepositoryProvider);
+    final notificationService = providerContainer.read(
+      localNotificationServiceProvider,
+    );
+    final settingsRepository = providerContainer.read(
+      settingsRepositoryProvider,
+    );
 
     final now = TimeOfDay.now();
     final wakeUpTime = await settingsRepository.readWakeUpTime();
@@ -71,10 +80,7 @@ Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
   final providerContainer = ProviderContainer();
 
   try {
-    final cupMap = {
-      'water_standard': 200,
-      'water_medium': 300,
-    };
+    final cupMap = {'water_standard': 200, 'water_medium': 300};
     int? waterAmount = cupMap[receivedAction.buttonKeyPressed];
 
     if (receivedAction.buttonKeyPressed == 'water_custom') {
@@ -104,17 +110,15 @@ Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
 class LocalNotificationService implements NotificationService {
   @override
   Future<void> initialize() async {
-    await AwesomeNotifications().initialize(
-      'resource://drawable/ic_notification',
-      [
+    await AwesomeNotifications()
+        .initialize('resource://drawable/ic_notification', [
           NotificationChannel(
             channelKey: 'reminders',
             channelName: 'Reminders',
             channelDescription: 'Receive reminders to drink water',
             importance: NotificationImportance.High,
-        )
-      ],
-    );
+          ),
+        ]);
 
     AwesomeNotifications().setListeners(
       onActionReceivedMethod: onActionReceivedMethod,
@@ -125,7 +129,7 @@ class LocalNotificationService implements NotificationService {
   Future<void> showNotification(
     String title,
     String body,
-    UnitSystem unitSystem
+    UnitSystem unitSystem,
   ) async {
     await AwesomeNotifications().createNotification(
       content: NotificationContent(
@@ -156,16 +160,13 @@ class LocalNotificationService implements NotificationService {
   }
 
   @override
-  void setUpScheduler(String title, String body, int frequency) {
-    Workmanager().registerPeriodicTask(
+  Future<void> setUpScheduler(String title, String body, int frequency) async {
+    await Workmanager().registerPeriodicTask(
       'notification',
       'send_notification',
       existingWorkPolicy: .replace,
       frequency: Duration(hours: frequency),
-      inputData: {
-        'title': title,
-        'body': body,
-      }
+      inputData: {'title': title, 'body': body},
     );
   }
 
@@ -175,12 +176,20 @@ class LocalNotificationService implements NotificationService {
   }
 
   @override
-  bool isNotificationAllowed(TimeOfDay now, TimeOfDay wakeUpTime, TimeOfDay sleepTime) {
+  bool isNotificationAllowed(
+    TimeOfDay now,
+    TimeOfDay wakeUpTime,
+    TimeOfDay sleepTime,
+  ) {
     bool isNotificationAllowed =
-      (now.isAtSameTimeAs(wakeUpTime) || now.isAfter(wakeUpTime)) && now.isBefore(sleepTime);
+        (now.isAtSameTimeAs(wakeUpTime) || now.isAfter(wakeUpTime)) &&
+        now.isBefore(sleepTime);
 
-    if(sleepTime.hour < wakeUpTime.hour || (sleepTime.hour == wakeUpTime.hour) && (sleepTime.minute < wakeUpTime.minute)) {
-      isNotificationAllowed = now.isAfter(wakeUpTime) || now.isBefore(sleepTime);
+    if (sleepTime.hour < wakeUpTime.hour ||
+        (sleepTime.hour == wakeUpTime.hour) &&
+            (sleepTime.minute < wakeUpTime.minute)) {
+      isNotificationAllowed =
+          now.isAfter(wakeUpTime) || now.isBefore(sleepTime);
     }
 
     return isNotificationAllowed;
