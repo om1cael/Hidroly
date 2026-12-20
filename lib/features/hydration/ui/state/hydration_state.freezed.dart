@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'hydration_state.dart';
@@ -9,6 +9,7 @@ part of 'hydration_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $HydrationStateCopyWith<HydrationState> get copyWith => _$HydrationStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HydrationState&&(identical(other.day, day) || other.day == day)&&const DeepCollectionEquality().equals(other.cups, cups)&&const DeepCollectionEquality().equals(other.history, history)&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem));
+  final _this = this as HydrationState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HydrationState&&(identical(other.day, _this.day) || other.day == _this.day)&&const DeepCollectionEquality().equals(other.cups, _this.cups)&&const DeepCollectionEquality().equals(other.history, _this.history)&&(identical(other.unitSystem, _this.unitSystem) || other.unitSystem == _this.unitSystem));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,day,const DeepCollectionEquality().hash(cups),const DeepCollectionEquality().hash(history),unitSystem);
+int get hashCode {
+  final _this = this as HydrationState;
+  return Object.hash(runtimeType,_this.day,const DeepCollectionEquality().hash(_this.cups),const DeepCollectionEquality().hash(_this.history),_this.unitSystem);
+}
 
 @override
 String toString() {
-  return 'HydrationState(day: $day, cups: $cups, history: $history, unitSystem: $unitSystem)';
+  final _this = this as HydrationState;
+  return 'HydrationState(day: ${_this.day}, cups: ${_this.cups}, history: ${_this.history}, unitSystem: ${_this.unitSystem})';
 }
 
 
@@ -63,7 +69,7 @@ class _$HydrationStateCopyWithImpl<$Res>
 /// Create a copy of HydrationState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? day = null,Object? cups = null,Object? history = null,Object? unitSystem = null,}) {
-  return _then(_self.copyWith(
+  return _then(HydrationState(
 day: null == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
 as Day,cups: null == cups ? _self.cups : cups // ignore: cast_nullable_to_non_nullable
 as List<Cup>,history: null == history ? _self.history : history // ignore: cast_nullable_to_non_nullable
@@ -218,7 +224,7 @@ return $default(_that.day,_that.cups,_that.history,_that.unitSystem);case _:
 
 
 class _HydrationState implements HydrationState {
-  const _HydrationState({required this.day, required final  List<Cup> cups, required final  List<HistoryItem> history, this.unitSystem = UnitSystem.metric}): _cups = cups,_history = history;
+  const _HydrationState({required this.day, required  List<Cup> cups, required  List<HistoryItem> history, this.unitSystem = UnitSystem.metric}): _cups = cups,_history = history;
   
 
 @override final  Day day;
@@ -248,16 +254,18 @@ _$HydrationStateCopyWith<_HydrationState> get copyWith => __$HydrationStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HydrationState&&(identical(other.day, day) || other.day == day)&&const DeepCollectionEquality().equals(other._cups, _cups)&&const DeepCollectionEquality().equals(other._history, _history)&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HydrationState&&(identical(other.day, day) || other.day == day)&&const DeepCollectionEquality().equals(other.cups, _cups)&&const DeepCollectionEquality().equals(other.history, _history)&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,day,const DeepCollectionEquality().hash(_cups),const DeepCollectionEquality().hash(_history),unitSystem);
+int get hashCode {
+    return Object.hash(runtimeType,day,const DeepCollectionEquality().hash(_cups),const DeepCollectionEquality().hash(_history),unitSystem);
+}
 
 @override
 String toString() {
-  return 'HydrationState(day: $day, cups: $cups, history: $history, unitSystem: $unitSystem)';
+    return 'HydrationState(day: $day, cups: $cups, history: $history, unitSystem: $unitSystem)';
 }
 
 

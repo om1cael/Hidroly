@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'settings_state.dart';
@@ -9,6 +9,7 @@ part of 'settings_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $SettingsStateCopyWith<SettingsState> get copyWith => _$SettingsStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsState&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem));
+  final _this = this as SettingsState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsState&&(identical(other.theme, _this.theme) || other.theme == _this.theme)&&(identical(other.unitSystem, _this.unitSystem) || other.unitSystem == _this.unitSystem));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,theme,unitSystem);
+int get hashCode {
+  final _this = this as SettingsState;
+  return Object.hash(runtimeType,_this.theme,_this.unitSystem);
+}
 
 @override
 String toString() {
-  return 'SettingsState(theme: $theme, unitSystem: $unitSystem)';
+  final _this = this as SettingsState;
+  return 'SettingsState(theme: ${_this.theme}, unitSystem: ${_this.unitSystem})';
 }
 
 
@@ -63,7 +69,7 @@ class _$SettingsStateCopyWithImpl<$Res>
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? theme = null,Object? unitSystem = null,}) {
-  return _then(_self.copyWith(
+  return _then(SettingsState(
 theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
 as ThemeMode,unitSystem: null == unitSystem ? _self.unitSystem : unitSystem // ignore: cast_nullable_to_non_nullable
 as UnitSystem,
@@ -223,16 +229,18 @@ _$SettingsStateCopyWith<_SettingsState> get copyWith => __$SettingsStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettingsState&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettingsState&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,theme,unitSystem);
+int get hashCode {
+    return Object.hash(runtimeType,theme,unitSystem);
+}
 
 @override
 String toString() {
-  return 'SettingsState(theme: $theme, unitSystem: $unitSystem)';
+    return 'SettingsState(theme: $theme, unitSystem: $unitSystem)';
 }
 
 

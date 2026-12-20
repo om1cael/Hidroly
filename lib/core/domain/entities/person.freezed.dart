@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'person.dart';
@@ -9,12 +9,13 @@ part of 'person.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Person {
 
- Age get age; Weight get weight;
+
 /// Create a copy of Person
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +26,21 @@ $PersonCopyWith<Person> get copyWith => _$PersonCopyWithImpl<Person>(this as Per
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Person&&(identical(other.age, age) || other.age == age)&&(identical(other.weight, weight) || other.weight == weight));
+  final _this = this as Person;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Person&&(identical(other.age, _this.age) || other.age == _this.age)&&(identical(other.weight, _this.weight) || other.weight == _this.weight));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,age,weight);
+int get hashCode {
+  final _this = this as Person;
+  return Object.hash(runtimeType,_this.age,_this.weight);
+}
 
 @override
 String toString() {
-  return 'Person(age: $age, weight: $weight)';
+  final _this = this as Person;
+  return 'Person(age: ${_this.age}, weight: ${_this.weight})';
 }
 
 

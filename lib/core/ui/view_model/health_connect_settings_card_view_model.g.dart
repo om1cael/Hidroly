@@ -41,14 +41,14 @@ final class HealthConnectSettingsCardViewModelProvider
 }
 
 String _$healthConnectSettingsCardViewModelHash() =>
-    r'e6ea12429b6ed04c3e80a3f33b2f7cb7faea94d9';
+    r'3c4fc06428f9e0c90c51141c32516f15077617a4';
 
 abstract class _$HealthConnectSettingsCardViewModel
     extends $AsyncNotifier<HealthConnectSettingsState> {
   FutureOr<HealthConnectSettingsState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<
@@ -66,6 +66,6 @@ abstract class _$HealthConnectSettingsCardViewModel
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

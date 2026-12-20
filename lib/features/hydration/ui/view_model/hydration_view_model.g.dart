@@ -34,13 +34,13 @@ final class HydrationViewModelProvider
 }
 
 String _$hydrationViewModelHash() =>
-    r'65ab429e6d09fbe4c33bc3969fb89a23b079ec5b';
+    r'5f0155178f6cbb7a8f0d9dcb6553ec90f01cc4f7';
 
 abstract class _$HydrationViewModel extends $AsyncNotifier<HydrationState> {
   FutureOr<HydrationState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<HydrationState>, HydrationState>;
     final element =
         ref.element
@@ -50,7 +50,7 @@ abstract class _$HydrationViewModel extends $AsyncNotifier<HydrationState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -92,7 +92,7 @@ abstract class _$SelectedDate extends $Notifier<DateTime> {
   DateTime build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<DateTime, DateTime>;
     final element =
         ref.element
@@ -102,6 +102,6 @@ abstract class _$SelectedDate extends $Notifier<DateTime> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

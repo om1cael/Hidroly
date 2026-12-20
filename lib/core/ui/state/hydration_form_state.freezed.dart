@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'hydration_form_state.dart';
@@ -9,6 +9,7 @@ part of 'hydration_form_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $HydrationFormStateCopyWith<HydrationFormState> get copyWith => _$HydrationFormS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HydrationFormState&&const DeepCollectionEquality().equals(other.unit, unit));
+  final _this = this as HydrationFormState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HydrationFormState&&const DeepCollectionEquality().equals(other.unit, _this.unit));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(unit));
+int get hashCode {
+  final _this = this as HydrationFormState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.unit));
+}
 
 @override
 String toString() {
-  return 'HydrationFormState(unit: $unit)';
+  final _this = this as HydrationFormState;
+  return 'HydrationFormState(unit: ${_this.unit})';
 }
 
 
@@ -63,7 +69,7 @@ class _$HydrationFormStateCopyWithImpl<$Res>
 /// Create a copy of HydrationFormState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? unit = null,}) {
-  return _then(_self.copyWith(
+  return _then(HydrationFormState(
 unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as Set<UnitSystem>,
   ));
@@ -206,7 +212,7 @@ return $default(_that.unit);case _:
 
 
 class _HydrationFormState implements HydrationFormState {
-  const _HydrationFormState({required final  Set<UnitSystem> unit}): _unit = unit;
+  const _HydrationFormState({required  Set<UnitSystem> unit}): _unit = unit;
   
 
  final  Set<UnitSystem> _unit;
@@ -227,16 +233,18 @@ _$HydrationFormStateCopyWith<_HydrationFormState> get copyWith => __$HydrationFo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HydrationFormState&&const DeepCollectionEquality().equals(other._unit, _unit));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HydrationFormState&&const DeepCollectionEquality().equals(other.unit, _unit));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_unit));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_unit));
+}
 
 @override
 String toString() {
-  return 'HydrationFormState(unit: $unit)';
+    return 'HydrationFormState(unit: $unit)';
 }
 
 

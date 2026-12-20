@@ -919,10 +919,7 @@ final class $$DayTableTableReferences
   _historyItemsTableRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.historyItemsTable,
-        aliasName: $_aliasNameGenerator(
-          db.dayTable.id,
-          db.historyItemsTable.day,
-        ),
+        aliasName: 'day_table__id__history_items_table__day',
       );
 
   $$HistoryItemsTableTableProcessedTableManager get historyItemsTableRefs {
@@ -1128,7 +1125,7 @@ class $$DayTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$DayTableTable, DayTableData>(table),
                   $$DayTableTableReferences(db, table, e),
                 ),
               )
@@ -1143,10 +1140,11 @@ class $$DayTableTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (historyItemsTableRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       DayTableData,
                       $DayTableTable,
-                      HistoryItemsTableData
+                      HistoryItemsTableData,
+                      $HistoryItemsTableTable
                     >(
                       currentTable: table,
                       referencedTable: $$DayTableTableReferences
@@ -1156,8 +1154,8 @@ class $$DayTableTableTableManager
                         table,
                         p0,
                       ).historyItemsTableRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.day == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'day',
                       typedResults: items,
                     ),
                 ];
@@ -1314,7 +1312,16 @@ class $$CupsTableTableTableManager
                 createdAt: createdAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$CupsTableTable, CupsTableData>(table),
+                  BaseReferences<_$AppDatabase, $CupsTableTable, CupsTableData>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1366,9 +1373,8 @@ final class $$HistoryItemsTableTableReferences
     super.$_typedResult,
   );
 
-  static $DayTableTable _dayTable(_$AppDatabase db) => db.dayTable.createAlias(
-    $_aliasNameGenerator(db.historyItemsTable.day, db.dayTable.id),
-  );
+  static $DayTableTable _dayTable(_$AppDatabase db) =>
+      db.dayTable.createAlias('history_items_table__day__day_table__id');
 
   $$DayTableTableProcessedTableManager get day {
     final $_column = $_itemColumn<int>('day')!;
@@ -1581,7 +1587,9 @@ class $$HistoryItemsTableTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$HistoryItemsTableTable, HistoryItemsTableData>(
+                    table,
+                  ),
                   $$HistoryItemsTableTableReferences(db, table, e),
                 ),
               )

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'notification_settings_state.dart';
@@ -9,6 +9,7 @@ part of 'notification_settings_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $NotificationSettingsStateCopyWith<NotificationSettingsState> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationSettingsState&&(identical(other.wakeUpTime, wakeUpTime) || other.wakeUpTime == wakeUpTime)&&(identical(other.sleepTime, sleepTime) || other.sleepTime == sleepTime)&&(identical(other.notificationFrequency, notificationFrequency) || other.notificationFrequency == notificationFrequency));
+  final _this = this as NotificationSettingsState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationSettingsState&&(identical(other.wakeUpTime, _this.wakeUpTime) || other.wakeUpTime == _this.wakeUpTime)&&(identical(other.sleepTime, _this.sleepTime) || other.sleepTime == _this.sleepTime)&&(identical(other.notificationFrequency, _this.notificationFrequency) || other.notificationFrequency == _this.notificationFrequency));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,wakeUpTime,sleepTime,notificationFrequency);
+int get hashCode {
+  final _this = this as NotificationSettingsState;
+  return Object.hash(runtimeType,_this.wakeUpTime,_this.sleepTime,_this.notificationFrequency);
+}
 
 @override
 String toString() {
-  return 'NotificationSettingsState(wakeUpTime: $wakeUpTime, sleepTime: $sleepTime, notificationFrequency: $notificationFrequency)';
+  final _this = this as NotificationSettingsState;
+  return 'NotificationSettingsState(wakeUpTime: ${_this.wakeUpTime}, sleepTime: ${_this.sleepTime}, notificationFrequency: ${_this.notificationFrequency})';
 }
 
 
@@ -63,7 +69,7 @@ class _$NotificationSettingsStateCopyWithImpl<$Res>
 /// Create a copy of NotificationSettingsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? wakeUpTime = null,Object? sleepTime = null,Object? notificationFrequency = null,}) {
-  return _then(_self.copyWith(
+  return _then(NotificationSettingsState(
 wakeUpTime: null == wakeUpTime ? _self.wakeUpTime : wakeUpTime // ignore: cast_nullable_to_non_nullable
 as TimeOfDay,sleepTime: null == sleepTime ? _self.sleepTime : sleepTime // ignore: cast_nullable_to_non_nullable
 as TimeOfDay,notificationFrequency: null == notificationFrequency ? _self.notificationFrequency : notificationFrequency // ignore: cast_nullable_to_non_nullable
@@ -225,16 +231,18 @@ _$NotificationSettingsStateCopyWith<_NotificationSettingsState> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationSettingsState&&(identical(other.wakeUpTime, wakeUpTime) || other.wakeUpTime == wakeUpTime)&&(identical(other.sleepTime, sleepTime) || other.sleepTime == sleepTime)&&(identical(other.notificationFrequency, notificationFrequency) || other.notificationFrequency == notificationFrequency));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationSettingsState&&(identical(other.wakeUpTime, wakeUpTime) || other.wakeUpTime == wakeUpTime)&&(identical(other.sleepTime, sleepTime) || other.sleepTime == sleepTime)&&(identical(other.notificationFrequency, notificationFrequency) || other.notificationFrequency == notificationFrequency));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,wakeUpTime,sleepTime,notificationFrequency);
+int get hashCode {
+    return Object.hash(runtimeType,wakeUpTime,sleepTime,notificationFrequency);
+}
 
 @override
 String toString() {
-  return 'NotificationSettingsState(wakeUpTime: $wakeUpTime, sleepTime: $sleepTime, notificationFrequency: $notificationFrequency)';
+    return 'NotificationSettingsState(wakeUpTime: $wakeUpTime, sleepTime: $sleepTime, notificationFrequency: $notificationFrequency)';
 }
 
 

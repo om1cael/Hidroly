@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'health_connect_settings_state.dart';
@@ -9,6 +9,7 @@ part of 'health_connect_settings_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $HealthConnectSettingsStateCopyWith<HealthConnectSettingsState> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HealthConnectSettingsState&&(identical(other.availability, availability) || other.availability == availability)&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.askForAppSettingsRedirect, askForAppSettingsRedirect) || other.askForAppSettingsRedirect == askForAppSettingsRedirect)&&(identical(other.isExporting, isExporting) || other.isExporting == isExporting));
+  final _this = this as HealthConnectSettingsState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HealthConnectSettingsState&&(identical(other.availability, _this.availability) || other.availability == _this.availability)&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled)&&(identical(other.askForAppSettingsRedirect, _this.askForAppSettingsRedirect) || other.askForAppSettingsRedirect == _this.askForAppSettingsRedirect)&&(identical(other.isExporting, _this.isExporting) || other.isExporting == _this.isExporting));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,availability,enabled,askForAppSettingsRedirect,isExporting);
+int get hashCode {
+  final _this = this as HealthConnectSettingsState;
+  return Object.hash(runtimeType,_this.availability,_this.enabled,_this.askForAppSettingsRedirect,_this.isExporting);
+}
 
 @override
 String toString() {
-  return 'HealthConnectSettingsState(availability: $availability, enabled: $enabled, askForAppSettingsRedirect: $askForAppSettingsRedirect, isExporting: $isExporting)';
+  final _this = this as HealthConnectSettingsState;
+  return 'HealthConnectSettingsState(availability: ${_this.availability}, enabled: ${_this.enabled}, askForAppSettingsRedirect: ${_this.askForAppSettingsRedirect}, isExporting: ${_this.isExporting})';
 }
 
 
@@ -63,7 +69,7 @@ class _$HealthConnectSettingsStateCopyWithImpl<$Res>
 /// Create a copy of HealthConnectSettingsState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? availability = null,Object? enabled = null,Object? askForAppSettingsRedirect = null,Object? isExporting = null,}) {
-  return _then(_self.copyWith(
+  return _then(HealthConnectSettingsState(
 availability: null == availability ? _self.availability : availability // ignore: cast_nullable_to_non_nullable
 as HealthConnectAvailability,enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
 as bool,askForAppSettingsRedirect: null == askForAppSettingsRedirect ? _self.askForAppSettingsRedirect : askForAppSettingsRedirect // ignore: cast_nullable_to_non_nullable
@@ -227,16 +233,18 @@ _$HealthConnectSettingsStateCopyWith<_HealthConnectSettingsState> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HealthConnectSettingsState&&(identical(other.availability, availability) || other.availability == availability)&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.askForAppSettingsRedirect, askForAppSettingsRedirect) || other.askForAppSettingsRedirect == askForAppSettingsRedirect)&&(identical(other.isExporting, isExporting) || other.isExporting == isExporting));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HealthConnectSettingsState&&(identical(other.availability, availability) || other.availability == availability)&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.askForAppSettingsRedirect, askForAppSettingsRedirect) || other.askForAppSettingsRedirect == askForAppSettingsRedirect)&&(identical(other.isExporting, isExporting) || other.isExporting == isExporting));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,availability,enabled,askForAppSettingsRedirect,isExporting);
+int get hashCode {
+    return Object.hash(runtimeType,availability,enabled,askForAppSettingsRedirect,isExporting);
+}
 
 @override
 String toString() {
-  return 'HealthConnectSettingsState(availability: $availability, enabled: $enabled, askForAppSettingsRedirect: $askForAppSettingsRedirect, isExporting: $isExporting)';
+    return 'HealthConnectSettingsState(availability: $availability, enabled: $enabled, askForAppSettingsRedirect: $askForAppSettingsRedirect, isExporting: $isExporting)';
 }
 
 

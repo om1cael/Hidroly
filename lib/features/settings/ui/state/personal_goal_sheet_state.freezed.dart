@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'personal_goal_sheet_state.dart';
@@ -9,6 +9,7 @@ part of 'personal_goal_sheet_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $PersonalGoalSheetStateCopyWith<PersonalGoalSheetState> get copyWith => _$Person
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PersonalGoalSheetState&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem)&&(identical(other.currentGoal, currentGoal) || other.currentGoal == currentGoal)&&(identical(other.goalOutsideBoundaries, goalOutsideBoundaries) || other.goalOutsideBoundaries == goalOutsideBoundaries));
+  final _this = this as PersonalGoalSheetState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PersonalGoalSheetState&&(identical(other.unitSystem, _this.unitSystem) || other.unitSystem == _this.unitSystem)&&(identical(other.currentGoal, _this.currentGoal) || other.currentGoal == _this.currentGoal)&&(identical(other.goalOutsideBoundaries, _this.goalOutsideBoundaries) || other.goalOutsideBoundaries == _this.goalOutsideBoundaries));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,unitSystem,currentGoal,goalOutsideBoundaries);
+int get hashCode {
+  final _this = this as PersonalGoalSheetState;
+  return Object.hash(runtimeType,_this.unitSystem,_this.currentGoal,_this.goalOutsideBoundaries);
+}
 
 @override
 String toString() {
-  return 'PersonalGoalSheetState(unitSystem: $unitSystem, currentGoal: $currentGoal, goalOutsideBoundaries: $goalOutsideBoundaries)';
+  final _this = this as PersonalGoalSheetState;
+  return 'PersonalGoalSheetState(unitSystem: ${_this.unitSystem}, currentGoal: ${_this.currentGoal}, goalOutsideBoundaries: ${_this.goalOutsideBoundaries})';
 }
 
 
@@ -63,7 +69,7 @@ class _$PersonalGoalSheetStateCopyWithImpl<$Res>
 /// Create a copy of PersonalGoalSheetState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? unitSystem = null,Object? currentGoal = null,Object? goalOutsideBoundaries = null,}) {
-  return _then(_self.copyWith(
+  return _then(PersonalGoalSheetState(
 unitSystem: null == unitSystem ? _self.unitSystem : unitSystem // ignore: cast_nullable_to_non_nullable
 as UnitSystem,currentGoal: null == currentGoal ? _self.currentGoal : currentGoal // ignore: cast_nullable_to_non_nullable
 as int,goalOutsideBoundaries: null == goalOutsideBoundaries ? _self.goalOutsideBoundaries : goalOutsideBoundaries // ignore: cast_nullable_to_non_nullable
@@ -225,16 +231,18 @@ _$PersonalGoalSheetStateCopyWith<_PersonalGoalSheetState> get copyWith => __$Per
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PersonalGoalSheetState&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem)&&(identical(other.currentGoal, currentGoal) || other.currentGoal == currentGoal)&&(identical(other.goalOutsideBoundaries, goalOutsideBoundaries) || other.goalOutsideBoundaries == goalOutsideBoundaries));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PersonalGoalSheetState&&(identical(other.unitSystem, unitSystem) || other.unitSystem == unitSystem)&&(identical(other.currentGoal, currentGoal) || other.currentGoal == currentGoal)&&(identical(other.goalOutsideBoundaries, goalOutsideBoundaries) || other.goalOutsideBoundaries == goalOutsideBoundaries));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,unitSystem,currentGoal,goalOutsideBoundaries);
+int get hashCode {
+    return Object.hash(runtimeType,unitSystem,currentGoal,goalOutsideBoundaries);
+}
 
 @override
 String toString() {
-  return 'PersonalGoalSheetState(unitSystem: $unitSystem, currentGoal: $currentGoal, goalOutsideBoundaries: $goalOutsideBoundaries)';
+    return 'PersonalGoalSheetState(unitSystem: $unitSystem, currentGoal: $currentGoal, goalOutsideBoundaries: $goalOutsideBoundaries)';
 }
 
 
