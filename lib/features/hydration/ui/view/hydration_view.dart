@@ -131,6 +131,7 @@ class _HydrationViewState extends ConsumerState<HydrationView> {
                                           )
                                           .addWater(
                                             cup.amount.value,
+                                            cupId: cup.id,
                                             onSyncError: (_, _) {
                                               if (context.mounted) {
                                                 context.showSnackBar(
@@ -215,7 +216,10 @@ class _HydrationViewState extends ConsumerState<HydrationView> {
             }
           },
           onCreatePressed: () async {
-            if(_formKey.currentState == null || !_formKey.currentState!.validate()) return;
+            if (_formKey.currentState == null ||
+                !_formKey.currentState!.validate()) {
+              return;
+            }
 
             await ref
                 .read(hydrationViewModelProvider.notifier)

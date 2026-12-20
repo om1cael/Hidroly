@@ -352,8 +352,20 @@ class $CupsTableTable extends CupsTable
     requiredDuringInsert: false,
     defaultValue: currentDate,
   );
+  static const VerificationMeta _usageCountMeta = const VerificationMeta(
+    'usageCount',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, amount, createdAt];
+  late final GeneratedColumn<int> usageCount = GeneratedColumn<int>(
+    'usage_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, amount, createdAt, usageCount];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -383,6 +395,12 @@ class $CupsTableTable extends CupsTable
         createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
       );
     }
+    if (data.containsKey('usage_count')) {
+      context.handle(
+        _usageCountMeta,
+        usageCount.isAcceptableOrUnknown(data['usage_count']!, _usageCountMeta),
+      );
+    }
     return context;
   }
 
@@ -404,6 +422,10 @@ class $CupsTableTable extends CupsTable
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      usageCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}usage_count'],
+      )!,
     );
   }
 
@@ -417,10 +439,12 @@ class CupsTableData extends DataClass implements Insertable<CupsTableData> {
   final int id;
   final int amount;
   final DateTime createdAt;
+  final int usageCount;
   const CupsTableData({
     required this.id,
     required this.amount,
     required this.createdAt,
+    required this.usageCount,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -428,6 +452,7 @@ class CupsTableData extends DataClass implements Insertable<CupsTableData> {
     map['id'] = Variable<int>(id);
     map['amount'] = Variable<int>(amount);
     map['created_at'] = Variable<DateTime>(createdAt);
+    map['usage_count'] = Variable<int>(usageCount);
     return map;
   }
 
@@ -436,6 +461,7 @@ class CupsTableData extends DataClass implements Insertable<CupsTableData> {
       id: Value(id),
       amount: Value(amount),
       createdAt: Value(createdAt),
+      usageCount: Value(usageCount),
     );
   }
 
@@ -448,6 +474,7 @@ class CupsTableData extends DataClass implements Insertable<CupsTableData> {
       id: serializer.fromJson<int>(json['id']),
       amount: serializer.fromJson<int>(json['amount']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      usageCount: serializer.fromJson<int>(json['usageCount']),
     );
   }
   @override
@@ -457,20 +484,29 @@ class CupsTableData extends DataClass implements Insertable<CupsTableData> {
       'id': serializer.toJson<int>(id),
       'amount': serializer.toJson<int>(amount),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'usageCount': serializer.toJson<int>(usageCount),
     };
   }
 
-  CupsTableData copyWith({int? id, int? amount, DateTime? createdAt}) =>
-      CupsTableData(
-        id: id ?? this.id,
-        amount: amount ?? this.amount,
-        createdAt: createdAt ?? this.createdAt,
-      );
+  CupsTableData copyWith({
+    int? id,
+    int? amount,
+    DateTime? createdAt,
+    int? usageCount,
+  }) => CupsTableData(
+    id: id ?? this.id,
+    amount: amount ?? this.amount,
+    createdAt: createdAt ?? this.createdAt,
+    usageCount: usageCount ?? this.usageCount,
+  );
   CupsTableData copyWithCompanion(CupsTableCompanion data) {
     return CupsTableData(
       id: data.id.present ? data.id.value : this.id,
       amount: data.amount.present ? data.amount.value : this.amount,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      usageCount: data.usageCount.present
+          ? data.usageCount.value
+          : this.usageCount,
     );
   }
 
@@ -479,45 +515,52 @@ class CupsTableData extends DataClass implements Insertable<CupsTableData> {
     return (StringBuffer('CupsTableData(')
           ..write('id: $id, ')
           ..write('amount: $amount, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('usageCount: $usageCount')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, amount, createdAt);
+  int get hashCode => Object.hash(id, amount, createdAt, usageCount);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is CupsTableData &&
           other.id == this.id &&
           other.amount == this.amount &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.usageCount == this.usageCount);
 }
 
 class CupsTableCompanion extends UpdateCompanion<CupsTableData> {
   final Value<int> id;
   final Value<int> amount;
   final Value<DateTime> createdAt;
+  final Value<int> usageCount;
   const CupsTableCompanion({
     this.id = const Value.absent(),
     this.amount = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.usageCount = const Value.absent(),
   });
   CupsTableCompanion.insert({
     this.id = const Value.absent(),
     required int amount,
     this.createdAt = const Value.absent(),
+    this.usageCount = const Value.absent(),
   }) : amount = Value(amount);
   static Insertable<CupsTableData> custom({
     Expression<int>? id,
     Expression<int>? amount,
     Expression<DateTime>? createdAt,
+    Expression<int>? usageCount,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (amount != null) 'amount': amount,
       if (createdAt != null) 'created_at': createdAt,
+      if (usageCount != null) 'usage_count': usageCount,
     });
   }
 
@@ -525,11 +568,13 @@ class CupsTableCompanion extends UpdateCompanion<CupsTableData> {
     Value<int>? id,
     Value<int>? amount,
     Value<DateTime>? createdAt,
+    Value<int>? usageCount,
   }) {
     return CupsTableCompanion(
       id: id ?? this.id,
       amount: amount ?? this.amount,
       createdAt: createdAt ?? this.createdAt,
+      usageCount: usageCount ?? this.usageCount,
     );
   }
 
@@ -545,6 +590,9 @@ class CupsTableCompanion extends UpdateCompanion<CupsTableData> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (usageCount.present) {
+      map['usage_count'] = Variable<int>(usageCount.value);
+    }
     return map;
   }
 
@@ -553,7 +601,8 @@ class CupsTableCompanion extends UpdateCompanion<CupsTableData> {
     return (StringBuffer('CupsTableCompanion(')
           ..write('id: $id, ')
           ..write('amount: $amount, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('usageCount: $usageCount')
           ..write(')'))
         .toString();
   }
@@ -1185,12 +1234,14 @@ typedef $$CupsTableTableCreateCompanionBuilder =
       Value<int> id,
       required int amount,
       Value<DateTime> createdAt,
+      Value<int> usageCount,
     });
 typedef $$CupsTableTableUpdateCompanionBuilder =
     CupsTableCompanion Function({
       Value<int> id,
       Value<int> amount,
       Value<DateTime> createdAt,
+      Value<int> usageCount,
     });
 
 class $$CupsTableTableFilterComposer
@@ -1214,6 +1265,11 @@ class $$CupsTableTableFilterComposer
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get usageCount => $composableBuilder(
+    column: $table.usageCount,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1241,6 +1297,11 @@ class $$CupsTableTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get usageCount => $composableBuilder(
+    column: $table.usageCount,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CupsTableTableAnnotationComposer
@@ -1260,6 +1321,11 @@ class $$CupsTableTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get usageCount => $composableBuilder(
+    column: $table.usageCount,
+    builder: (column) => column,
+  );
 }
 
 class $$CupsTableTableTableManager
@@ -1296,20 +1362,24 @@ class $$CupsTableTableTableManager
                 Value<int> id = const Value.absent(),
                 Value<int> amount = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<int> usageCount = const Value.absent(),
               }) => CupsTableCompanion(
                 id: id,
                 amount: amount,
                 createdAt: createdAt,
+                usageCount: usageCount,
               ),
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
                 required int amount,
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<int> usageCount = const Value.absent(),
               }) => CupsTableCompanion.insert(
                 id: id,
                 amount: amount,
                 createdAt: createdAt,
+                usageCount: usageCount,
               ),
           withReferenceMapper: (p0) => p0
               .map(

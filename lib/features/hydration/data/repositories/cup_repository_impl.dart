@@ -37,13 +37,26 @@ class CupRepositoryImpl implements CupRepository {
     
     return data?.toEntity();
   }
-  
+
   @override
   Future<List<Cup>> readAll() async {
     final data = await (_database.select(_database.cupsTable)).get();
     return [for(final cup in data) cup.toEntity()];
   }
-  
+
+  @override
+  Future<List<Cup>> readMostUsed({int limit = 2}) async {
+    final data =
+        await (_database.select(_database.cupsTable)
+              ..orderBy([
+                (cup) => OrderingTerm.desc(cup.usageCount),
+                (cup) => OrderingTerm.asc(cup.id),
+              ])
+              ..limit(limit))
+            .get();
+    return [for (final cup in data) cup.toEntity()];
+  }
+
   @override
   Future<Result<int>> delete(int id) async {
     try {

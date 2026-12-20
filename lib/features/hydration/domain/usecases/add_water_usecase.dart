@@ -25,9 +25,14 @@ class AddWaterUsecase {
   Future<void> execute(
     Day day,
     int amount, {
+    int? cupId,
     required HealthConnectSyncErrorCallback onSyncError,
   }) async {
-    final id = await _hydrationRepository.addWater(day.id, amount);
+    final id = await _hydrationRepository.addWater(
+      day.id,
+      amount,
+      cupId: cupId,
+    );
     final now = DateTime.now();
 
     runHealthConnectSync(

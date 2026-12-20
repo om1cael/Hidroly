@@ -17,7 +17,7 @@ class HydrationRepositoryImpl implements HydrationRepository {
   const HydrationRepositoryImpl(this._database);
 
   @override
-  Future<int> addWater(int dayId, int waterAmount) async {
+  Future<int> addWater(int dayId, int waterAmount, {int? cupId}) async {
     return await _database.transaction(() async {
       final day = await (_database.select(
         _database.dayTable,
@@ -37,6 +37,16 @@ class HydrationRepositoryImpl implements HydrationRepository {
       await (_database.update(_database.dayTable)
             ..where((day) => day.id.equals(dayId)))
           .write(DayTableCompanion(currentAmount: Value(newCurrentAmount)));
+
+      if (cupId != null) {
+        await (_database.update(
+          _database.cupsTable,
+        )..where((cup) => cup.id.equals(cupId))).write(
+          CupsTableCompanion.custom(
+            usageCount: _database.cupsTable.usageCount + const Constant(1),
+          ),
+        );
+      }
 
       return historyItemId;
     });

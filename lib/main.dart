@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hidroly/core/navigation/app_routes.dart';
+import 'package:hidroly/core/providers/local_notification_service_provider.dart';
 import 'package:hidroly/core/providers/theme_provider.dart';
 import 'package:hidroly/core/ui/themes/themes.dart';
 import 'package:hidroly/infra/health_connect/health_connect_service.dart';
@@ -24,7 +25,12 @@ Future<void> main() async {
   Workmanager().initialize(callbackDispatcher);
 
   await EasyLocalization.ensureInitialized();
-  await LocalNotificationService().initialize();
+  final providerContainer = ProviderContainer();
+  try {
+    await providerContainer.read(localNotificationServiceProvider).initialize();
+  } finally {
+    providerContainer.dispose();
+  }
 
   runApp(
     EasyLocalization(
@@ -72,7 +78,7 @@ class _MainAppState extends ConsumerState<MainApp> {
   @override
   Widget build(BuildContext context) {
     final themeState = ref.watch(themeProviderProvider);
-    
+
     return themeState.when(
       data: (theme) => MaterialApp.router(
         localizationsDelegates: context.localizationDelegates,

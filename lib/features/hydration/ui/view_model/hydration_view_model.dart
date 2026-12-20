@@ -73,12 +73,18 @@ class HydrationViewModel extends _$HydrationViewModel {
 
   Future<void> addWater(
     int amount, {
+    int? cupId,
     required HealthConnectSyncErrorCallback onSyncError,
   }) async {
     try {
       await ref
           .read(addWaterUsecaseProvider)
-          .execute(state.requireValue.day, amount, onSyncError: onSyncError);
+          .execute(
+            state.requireValue.day,
+            amount,
+            cupId: cupId,
+            onSyncError: onSyncError,
+          );
     } finally {
       ref.invalidateSelf();
     }
