@@ -7,6 +7,7 @@ import 'package:hidroly/features/hydration/data/repositories/history_item_reposi
 import 'package:hidroly/features/hydration/data/repositories/hydration_repository_impl.dart';
 import 'package:hidroly/features/hydration/domain/entities/history_item.dart';
 import 'package:hidroly/core/domain/value_objects/water.dart';
+import 'package:hidroly/features/hydration/data/repositories/cup_repository_impl.dart';
 import 'package:riverpod/riverpod.dart';
 
 void main() {
@@ -45,6 +46,27 @@ void main() {
       expect(day.currentAmount.ml, 300);
       expect(historyItem.length, 1);
       expect(historyItem.first.amount.ml, 300);
+    });
+
+    test('Saved cup usage is counted only for that cup', () async {
+      final cupId = await container.read(cupRepositoryProvider).save(300);
+      final database = container.read(appDatabaseProvider);
+
+      await container
+          .read(hydrationRepositoryProvider)
+          .addWater(1, 300, cupId: cupId);
+
+      var cup = await (database.select(
+        database.cupsTable,
+      )..where((cup) => cup.id.equals(cupId))).getSingle();
+      expect(cup.usageCount, 1);
+
+      await container.read(hydrationRepositoryProvider).addWater(1, 200);
+
+      cup = await (database.select(
+        database.cupsTable,
+      )..where((cup) => cup.id.equals(cupId))).getSingle();
+      expect(cup.usageCount, 1);
     });
 
     test('Water and history items are removed', () async {

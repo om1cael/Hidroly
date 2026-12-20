@@ -55,4 +55,4 @@ final class LocalNotificationServiceProvider
 }
 
 String _$localNotificationServiceHash() =>
-    r'70a7c8d64a71ae2eb23b66feeb1cfcfc21205a8f';
+    r'35748eae45285c89e125b01cdd53d3fbbee9f143';

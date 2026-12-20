@@ -143,7 +143,7 @@ void main() {
     });
 
     testWidgets('Should update UI through CupButton', (tester) async {
-      await container.read(cupRepositoryProvider).save(500);
+      final cupId = await container.read(cupRepositoryProvider).save(500);
 
       await tester.pumpWidget(createTestWidget());
       await tester.pumpAndSettle();
@@ -152,6 +152,11 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('500'), findsWidgets);
+      final database = container.read(appDatabaseProvider);
+      final cup = await (database.select(
+        database.cupsTable,
+      )..where((cup) => cup.id.equals(cupId))).getSingle();
+      expect(cup.usageCount, 1);
     });
 
     testWidgets('Should trigger error messages on invalid input', (
