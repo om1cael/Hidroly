@@ -41,7 +41,7 @@ final class NotificationSettingsCardViewModelProvider
 }
 
 String _$notificationSettingsCardViewModelHash() =>
-    r'1f5ddb96412d12c549b9ab8c8e6691d74e6aa1ec';
+    r'cb5a059300052e93c387e6b7350c0501e4cc0b66';
 
 abstract class _$NotificationSettingsCardViewModel
     extends $AsyncNotifier<NotificationSettingsState> {

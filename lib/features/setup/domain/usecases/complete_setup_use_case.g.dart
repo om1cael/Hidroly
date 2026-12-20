@@ -55,4 +55,4 @@ final class CompleteSetupUseCaseProvider
 }
 
 String _$completeSetupUseCaseHash() =>
-    r'79959a40f3bb0d5ac15a99d2ee744984dd5158cb';
+    r'e916d0793be1b12ce0d1bb36d60911639a460e46';

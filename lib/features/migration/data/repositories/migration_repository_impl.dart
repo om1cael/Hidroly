@@ -22,7 +22,12 @@ MigrationRepository migrationRepository(Ref ref) {
   final notificationService = ref.watch(localNotificationServiceProvider);
   final translationProvider = ref.watch(translationProviderProvider);
 
-  return MigrationRepositoryImpl(appDatabase, settingsRepository, notificationService, translationProvider);
+  return MigrationRepositoryImpl(
+    appDatabase,
+    settingsRepository,
+    notificationService,
+    translationProvider,
+  );
 }
 
 class MigrationRepositoryImpl implements MigrationRepository {
@@ -32,19 +37,22 @@ class MigrationRepositoryImpl implements MigrationRepository {
   final TranslationProvider _translationProvider;
 
   const MigrationRepositoryImpl(
-    this._appDatabase, 
+    this._appDatabase,
     this._settingsRepository,
     this._notificationService,
     this._translationProvider,
   );
 
   @override
-  Future<void> migrate({QueryExecutor? externalDb, String? pathOverride}) async {
+  Future<void> migrate({
+    QueryExecutor? externalDb,
+    String? pathOverride,
+  }) async {
     QueryExecutor? tempExecutor = externalDb;
 
-    if(tempExecutor == null) {
+    if (tempExecutor == null) {
       File? oldDb = await getOldDatabase(path: pathOverride);
-      if(oldDb == null) return;
+      if (oldDb == null) return;
       tempExecutor = NativeDatabase(oldDb);
     }
 
@@ -53,19 +61,26 @@ class MigrationRepositoryImpl implements MigrationRepository {
 
     final dayCount = await _appDatabase.dayTable.count().getSingle();
 
-    if(dayCount == 0) {
+    if (dayCount == 0) {
       await _appDatabase.transaction(() async {
-        final days = await queryExecutor.runSelect('SELECT * FROM days ORDER BY id DESC', []);
+        final days = await queryExecutor.runSelect(
+          'SELECT * FROM days ORDER BY id DESC',
+          [],
+        );
         await _appDatabase.batch((batch) {
-          for(final day in days) {
+          for (final day in days) {
             final date = day['date'] as String;
             DateTime? dateTime = DateTime.tryParse(date);
-            if(dateTime == null) continue;
-      
-            final normalizedDateTime = DateTime(dateTime.year, dateTime.month, dateTime.day);
-      
+            if (dateTime == null) continue;
+
+            final normalizedDateTime = DateTime(
+              dateTime.year,
+              dateTime.month,
+              dateTime.day,
+            );
+
             batch.insert(
-              _appDatabase.dayTable, 
+              _appDatabase.dayTable,
               DayTableCompanion.insert(
                 id: Value(day['id'] as int),
                 dailyGoal: day['dailyGoal'] as int,
@@ -76,10 +91,13 @@ class MigrationRepositoryImpl implements MigrationRepository {
             );
           }
         });
-      
-        final cups = await queryExecutor.runSelect('SELECT * FROM custom_cups', []);
+
+        final cups = await queryExecutor.runSelect(
+          'SELECT * FROM custom_cups',
+          [],
+        );
         await _appDatabase.batch((batch) {
-          for(final cup in cups) {
+          for (final cup in cups) {
             batch.insert(
               _appDatabase.cupsTable,
               CupsTableCompanion.insert(
@@ -89,25 +107,28 @@ class MigrationRepositoryImpl implements MigrationRepository {
             );
           }
         });
-      
-        final history = await queryExecutor.runSelect('SELECT * FROM daily_history', []);
-        
+
+        final history = await queryExecutor.runSelect(
+          'SELECT * FROM daily_history',
+          [],
+        );
+
         final dayList = await _appDatabase.select(_appDatabase.dayTable).get();
         final validDayIds = dayList.map((day) => day.id).toSet();
-      
+
         await _appDatabase.batch((batch) {
-          for(final historyItem in history) {
+          for (final historyItem in history) {
             final date = historyItem['dateTime'] as String;
             DateTime dateTime = DateTime.parse(date);
-      
+
             final dayId = historyItem['dayId'] as int;
-      
-            if(validDayIds.contains(dayId)) {
+
+            if (validDayIds.contains(dayId)) {
               batch.insert(
                 _appDatabase.historyItemsTable,
                 HistoryItemsTableCompanion.insert(
                   id: Value(historyItem['id'] as int),
-                  day: dayId, 
+                  day: dayId,
                   amount: historyItem['amount'] as int,
                   createdAt: Value(dateTime),
                 ),
@@ -127,7 +148,7 @@ class MigrationRepositoryImpl implements MigrationRepository {
   @override
   Future<void> markDatabaseAsBackup() async {
     final file = await getOldDatabase();
-    if(file == null) return;
+    if (file == null) return;
 
     final path = file.path;
     final lastSeparator = path.lastIndexOf(Platform.pathSeparator);
@@ -135,14 +156,19 @@ class MigrationRepositoryImpl implements MigrationRepository {
 
     await file.rename(newPath);
   }
-  
+
   @override
-  Future<File?> getOldDatabase({ String? path }) async {
+  Future<File?> getOldDatabase({String? path}) async {
     try {
-      final dbPath = path ?? join((await getApplicationDocumentsDirectory()).parent.path, 'databases');
+      final dbPath =
+          path ??
+          join(
+            (await getApplicationDocumentsDirectory()).parent.path,
+            'databases',
+          );
       File oldDbFile = File.fromUri(Uri.parse(join(dbPath, 'hidroly.db')));
 
-      if(!(await oldDbFile.exists())) {
+      if (!(await oldDbFile.exists())) {
         return null;
       }
 
@@ -151,27 +177,34 @@ class MigrationRepositoryImpl implements MigrationRepository {
       return null;
     }
   }
-  
+
   @override
   Future<void> migrateNotificationSetup() async {
     final defaultFrequency = 2;
 
     await _settingsRepository.saveNotificationFrequency(defaultFrequency);
 
-    final notificationTitle = 
-      _translationProvider.translate('notificationTitle');
-    
-    final notificationBody =
-      _translationProvider.translate('notificationBody');
+    final notificationTitle = _translationProvider.translate(
+      'notificationTitle',
+    );
 
-    _notificationService.setUpScheduler(notificationTitle, notificationBody, defaultFrequency);
+    final notificationBody = _translationProvider.translate('notificationBody');
+
+    await _notificationService.setUpScheduler(
+      notificationTitle,
+      notificationBody,
+      defaultFrequency,
+    );
   }
 }
 
 class _FakeUser extends QueryExecutorUser {
   @override
   int get schemaVersion => 3;
-  
+
   @override
-  Future<void> beforeOpen(QueryExecutor executor, OpeningDetails details) async {}
+  Future<void> beforeOpen(
+    QueryExecutor executor,
+    OpeningDetails details,
+  ) async {}
 }
