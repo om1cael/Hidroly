@@ -79,6 +79,19 @@ void main() {
       )).called(1);
     });
 
+    // The clocks only change in some time zones, e.g. run with TZ=Europe/London
+    test(('Should start on sunday when the clocks change'), () async {
+      when(() => dayRepository.readByRange(any(), any())).thenAnswer((_) async => []);
+
+      for(final sunday in [DateTime(2026, 3, 8), DateTime(2026, 3, 29), DateTime(2026, 10, 25), DateTime(2026, 11, 1)]) {
+        final baseDate = DateTime(sunday.year, sunday.month, sunday.day + 3);
+
+        await useCase.execute(UnitSystem.metric, baseDate: baseDate);
+
+        verify(() => dayRepository.readByRange(sunday, baseDate)).called(1);
+      }
+    });
+
     test(('Should convert to oz'), () async {
       when(() => dayRepository.readByRange(any(), any())).thenAnswer((_) async => [
         Day(

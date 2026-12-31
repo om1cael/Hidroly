@@ -29,11 +29,11 @@ class GetStreakUseCase {
 
       if(dayDate == expectedDate) {
         if(day.currentAmount.ml >= day.dailyGoal.ml) {
-          expectedDate = expectedDate.subtract(Duration(days: 1));
+          expectedDate = DateTime(expectedDate.year, expectedDate.month, expectedDate.day - 1);
           streak++;
         } else {
           if(dayDate == DateTime(today.year, today.month, today.day)) {
-            expectedDate = expectedDate.subtract(Duration(days: 1));
+            expectedDate = DateTime(expectedDate.year, expectedDate.month, expectedDate.day - 1);
             continue;
           }
 

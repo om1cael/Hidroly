@@ -4,7 +4,7 @@ extension DateTimeFormatting on DateTime {
   String toRelativeDate() {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final yesterday = today.subtract(const Duration(days: 1));
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
     final dateToCheck = DateTime(year, month, day);
 
     if (dateToCheck == today) {
