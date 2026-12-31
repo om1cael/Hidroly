@@ -51,6 +51,17 @@ void main() {
       expect(streak, 2);
     });
 
+    // The clocks only change in some time zones, e.g. run with TZ=Europe/London
+    test('Should keep the streak when the clocks change', () async {
+      when(() => dayRepository.readAll()).thenAnswer((_) async => [
+        for(int i = 0; i < 400; i++) _mockDay(2000, subtractDays: i),
+      ]);
+
+      final streak = await useCase.execute();
+
+      expect(streak, 400);
+    });
+
     test('Should return 0 if there is a gap in the days (yesterday missed)', () async {
       when(() => dayRepository.readAll()).thenAnswer((_) async => [
         _mockDay(1500),
@@ -72,8 +83,12 @@ void main() {
   });
 }
 
-Day _mockDay(int ml, {int subtractDays = 0}) => Day(
-  dailyGoal: Water.ml(2000),
-  currentAmount: Water.ml(ml),
-  createdAt: subtractDays > 0 ? DateTime.now().subtract(Duration(days: subtractDays)) : DateTime.now(),
-);
+Day _mockDay(int ml, {int subtractDays = 0}) {
+  final now = DateTime.now();
+
+  return Day(
+    dailyGoal: Water.ml(2000),
+    currentAmount: Water.ml(ml),
+    createdAt: DateTime(now.year, now.month, now.day - subtractDays),
+  );
+}

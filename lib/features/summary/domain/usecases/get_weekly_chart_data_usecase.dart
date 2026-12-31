@@ -22,7 +22,7 @@ class GetWeeklyChartDataUseCase {
     final normalizedToday = DateTime(today.year, today.month, today.day);
 
     final weekDay = normalizedToday.weekday;
-    final firstWeekDay = normalizedToday.subtract(Duration(days: weekDay));
+    final firstWeekDay = DateTime(today.year, today.month, today.day - weekDay);
 
     final days = await _dayRepository.readByRange(firstWeekDay, normalizedToday);
     
